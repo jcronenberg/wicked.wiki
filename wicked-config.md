@@ -836,11 +836,11 @@ The configuration for the hostname updater might look like this:
 
 ``` 
  <system-updater name= hostname">
-" <script name="backup" command="@wicked_extensionsdir@/hostname backup"/>
-" <script name="restore" command="@wicked_extensionsdir@/hostname restore"/>
-" <script name="install" command="@wicked_extensionsdir@/hostname install"/>
-" <script name="install" command="@wicked_extensionsdir@/hostname remove"/>
-" </system-updater>
+<script name="backup" command="@wicked_extensionsdir@/hostname backup"/>
+<script name="restore" command="@wicked_extensionsdir@/hostname restore"/>
+<script name="install" command="@wicked_extensionsdir@/hostname install"/>
+<script name="install" command="@wicked_extensionsdir@/hostname remove"/>
+</system-updater>
 ```
 
 Currently, **wicked** supports **generic** and **hostname** system
@@ -862,7 +862,7 @@ firmware.
  <netif-firmware-discovery name= ibft">
  <script name= show-config" command="@wicked_extensionsdir@/ibft" />
  <script name= list-ifnames" command="@wicked_extensionsdir@/ibft -l" />
-" </netif-firmware-discovery>
+</netif-firmware-discovery>
 ```
 
 When looking for firmware interface configuration, **wicked** will
