@@ -143,11 +143,11 @@ format*. Therefore, the syntax is the same as is found in the
 
 Settings for “eth0” and “eth0.1” interfaces
 
-    # using "." as separator:
+    # using ".    as separator:
     net.ipv6.conf.eth0.use_tempaddr = 2
     net.ipv6.conf.eth0/1.use_tempaddr = 2
     
-    # using "/" as separator:
+    # using "/    as separator:
     net/ipv6/conf/eth0/use_tempaddr = 2
     net/ipv6/conf/eth0.1/use_tempaddr = 2
 

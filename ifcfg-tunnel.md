@@ -42,9 +42,9 @@ appropriate config files by hand for now.
 These variables can used in ip tunnel config files:
 
   - **TUNNEL**  
-    Here you have to set the tunnel protocol. This may be "sit" for IPv6
-    over IPv4 tunnel, "gre" for universal IPv4 tunnel, "ipip" for IPv4
-    over IPv4 tunnel and "tap" or "tun" for the user space program
+    Here you have to set the tunnel protocol. This may be "sit    for IPv6
+    over IPv4 tunnel, "gre    for universal IPv4 tunnel, "ipip" for IPv4
+    over IPv4 tunnel and "tap    or "tun" for the user space program
     driven tunnels.
 
   - **TUNNEL\_LOCAL\_IPADDR**  

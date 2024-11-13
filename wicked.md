@@ -168,7 +168,7 @@ The **ifup** command supports the following options:
     
     If the file name starts with the string **compat:**, **wicked** is
     instructed to load the interface configuration from files in the
-    default "ifcfg" syntax, as described by the **ifcfg**(5) manual
+    default "ifcfg    syntax, as described by the **ifcfg**(5) manual
     page. The string following the **compat:** prefix is interpreted as
     a directory name where **wicked** will scan for files with names
     matching **ifcfg-\*** and related files, like **routes** and
@@ -300,7 +300,7 @@ This behavior can be fine-tuned using the following options:
     
     If the file name starts with the string **compat:**, **wicked** is
     instructed to load the interface configuration from files in the
-    default "ifcfg" syntax, as described by the **ifcfg**(5) manual
+    default "ifcfg    syntax, as described by the **ifcfg**(5) manual
     page. The string following the **compat:** prefix is interpreted as
     a path name. If this path name refers to a directory, **wicked**
     will scan it for files with names matching **ifcfg-\***. If the path
@@ -372,7 +372,7 @@ particularly helpful to script writers.
     
     If the file name starts with the string **compat:**, **wicked** is
     instructed to load the interface configuration from files in the
-    old-style "ifcfg" syntax, as described by the **ifcfg**(5) manual
+    old-style "ifcfg    syntax, as described by the **ifcfg**(5) manual
     page. The string following the **compat:** prefix is interpreted as
     a path name. If this path name refers to a directory, **wicked**
     will scan it for files with names matching **ifcfg-\***. If the path
@@ -661,7 +661,7 @@ The **xpath** command supports the following options:
   - **--reference **xpath-expr  
     By default, the command will evaluate all XPATH expressions relative
     to the document's root node. Using this option allows you to "drill
-    into" the document: the utility will first evaluate the given
+    into    the document: the utility will first evaluate the given
     expression to look up 0 or more XML nodes in the document, and then
     evaluate all format strings relative to these nodes. It is an error
     for the reference expression to yield data other than XML elements
@@ -677,7 +677,7 @@ XML interface description):
     # wicked xpath "vlan_tag=%{/interface/vlan/tag}"
 
 Given a VLAN interface definition, this will expand to the contents of
-the **\<tag\>** element of the VLAN definition. The "path-like" syntax
+the **\<tag\>** element of the VLAN definition. The "path-like    syntax
 specifies how to traverse the XML tree to find the desired node.
 Assuming the tag is 42, the above command will print **vlan\_tag=42**.
 In case the document contains several VLAN interface definitions, this
@@ -706,7 +706,7 @@ As a different example, consider a bridge definition like the following:
 In order to print out a list of device/priority pairs of all ports, you
 could invoke **wicked** like this:
 
-    "# wicked xpath --reference "/bridge/ports/e" \
+    "# wicked xpath --reference "/bridge/ports/e    \
     "dev=%{device} priority=%{?priority}"
 
 By using the **--reference** option, you instruct **wicked** to loop

@@ -30,7 +30,7 @@ Both files use the same syntax. The only difference is the
 interpretation the interface field in the 4th column.
 
 Lines beginning with **\#** and **blank lines** are ignored. There are 5
-columns with special meaning. Write a dash "-" if you want to omit an
+columns with special meaning. Write a dash "-    if you want to omit an
 entry for a field. If all following fields in the line are empty too,
 you can even omit the dash.
 

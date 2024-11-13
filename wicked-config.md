@@ -58,7 +58,7 @@ The configuration file is an XML document; its root node must be called
     the file. The file referenced by an **\<include\element is loaded
     and parsed** at the time the **\<include\element is encountered.**
     
-    Note that the contents of the file will not be "included" in the way
+    Note that the contents of the file will not be "included    in the way
     you would expect this from e.g. a macro preprocessor. Instead, the
     referenced file must be a proper XML document, and its top node must
     also be a **config element.**
@@ -74,7 +74,7 @@ The configuration file is an XML document; its root node must be called
     
     The default is to use **@wicked\_piddir@, mode 0755.**
     
-        <statedir path="@wicked_statedir@" mode="0755" />
+        <statedir path="@wicked_statedir@    mode="0755" />
 
 
   - **statedir**  
@@ -89,7 +89,7 @@ The configuration file is an XML document; its root node must be called
     
     The default is to use **@wicked\_statedir@, mode 0755.**
     
-        <statedir path="@wicked_statedir@" mode="0755" />
+        <statedir path="@wicked_statedir@    mode="0755" />
 
 
   - **storedir**  
@@ -103,7 +103,7 @@ The configuration file is an XML document; its root node must be called
     
     The default is to use **@wicked\_storedir@, mode 0755.**
     
-        <statedir path="@wicked_storedir@" mode="0755" />
+        <statedir path="@wicked_storedir@    mode="0755" />
 
 ## Miscellaneous
 
@@ -138,8 +138,8 @@ recognized:
 Here's what the default configuration looks like:
 
     <dbus>
-    <service name="org.opensuse.Network" />
-    <schema name="@wicked_schemadir@/wicked.xml" />
+    <service name="org.opensuse.Network    />
+    <schema name="@wicked_schemadir@/wicked.xml    />
     </dbus>
 
 # CLIENT ONLY OPTIONS
@@ -171,9 +171,9 @@ will pick the platform default it was compiled on.
 The default configuration is this:
 
     <sources>
-    <ifconfig location="firmware:" />
-    <ifconfig location="compat:" />
-    <ifconfig location="wicked:" />
+    <ifconfig location="firmware:    />
+    <ifconfig location="compat:    />
+    <ifconfig location="wicked:    />
     </sources>
 
 # ADDRESS CONFIGURATION OPTIONS
@@ -306,7 +306,7 @@ or inside a device name context like:
 
     <addrconf>
     <dhcp4>
-    <device name="eth0" >
+    <device name="eth0    >
     ...
     </device>
     </dhcp4>
@@ -366,7 +366,7 @@ lease and/or DNS records, because it is used in the DHCID DNS record
     limited to what was specified in the global configuration file. The
     following will set the default lease time to one hour:
     
-    **" \<lease-time\>3600\</lease-time\>**
+    **    \<lease-time\>3600\</lease-time\>**
 
 
   - **ignore-rfc3927-1-6**  
@@ -380,15 +380,15 @@ lease and/or DNS records, because it is used in the DHCID DNS record
 Enabling this option causes to ignore the RFC3927 Section 1.6 Alternate
 Use Prohibition:
 
-**" \<ignore-rfc3927-1-6\>true\</ignore-rfc3927-1-6\>**
+**    \<ignore-rfc3927-1-6\>true\</ignore-rfc3927-1-6\>**
 
   - **ignore-server**  
     Using the **ip attribute of this element, you can specify the** IP
     or HW address (currently ethernet devices only) of a faulty DHCP
     server that should be ignored:
     
-    **" \<ignore-server ip="192.168.8.1" /\>** **" \<ignore-server
-    mac="52:54:00:02:c2:67" /\>**
+    **    \<ignore-server ip="192.168.8.1" /\>** **" \<ignore-server
+    mac="52:54:00:02:c2:67    /\>**
 
 
   - **prefer-server**  
@@ -412,9 +412,9 @@ Use Prohibition:
     information from 192.168.8.10 if available, and fall back to
     192.168.8.7 if not:
     
-        <prefer-server ip="192.168.8.1" weight="never" />
-        <prefer-server mac="02:03:04:05:06:07" weight="always" />
-        <prefer-server ip="192.168.8.7" weight="50" />
+        <prefer-server ip="192.168.8.1    weight="never" />
+        <prefer-server mac="02:03:04:05:06:07    weight="always" />
+        <prefer-server ip="192.168.8.7    weight="50" />
 
 
   - **allow-update**  
@@ -472,7 +472,7 @@ or inside a device name context like:
 
     <addrconf>
     <dhcp6>
-    <device name="eth0" >
+    <device name="eth0    >
     ...
     </device>
     </dhcp6>
@@ -571,7 +571,7 @@ command permits to review and modify the duid as needed.
     limited to what was specified in the global configuration file. The
     following will set the default lease time to one hour:
     
-    **" \<lease-time\>3600\</lease-time\>**
+    **    \<lease-time\>3600\</lease-time\>**
 
 
   - **release-retransmits**  
@@ -610,9 +610,9 @@ command permits to review and modify the duid as needed.
     always use the information from the second (if available), and fall
     back to the third if not:
     
-        <prefer-server id="00:03:00:01:02:03:04:05:06:07" weight="never" />
-        <prefer-server ip="2001:DB8::1" weight="always" />
-        <prefer-server ip="2001:DB8::2" weight="50" />
+        <prefer-server id="00:03:00:01:02:03:04:05:06:07    weight="never" />
+        <prefer-server ip="2001:DB8::1    weight="always" />
+        <prefer-server ip="2001:DB8::2    weight="50" />
 
 
   - **allow-update**  
@@ -661,13 +661,13 @@ leaseinfo dump files and the **name** can be used to request options
 (oro alias option-request-option).
 
 The **name** has to be a valid keyword and is restricted to a word of
-1..63 alphanumeric and "-" characters (same to a hostname without any
+1..63 alphanumeric and "-    characters (same to a hostname without any
 dots).
 
 The current implementation supports the following simple **type**s
 (scalars):
 
-  - **opaque \[fixed-length="\<length in bytes\>" |
+  - **opaque \[fixed-length="\<length in bytes\>    |
     embedded-length="1|2|uint8|uint16"\]**  
     Opaque data or not printable string formatted as a hex-string
     (xx:xx:xx) with variable length. The **fixed-length** attribute
@@ -675,7 +675,7 @@ The current implementation supports the following simple **type**s
     **embedded-length** attribute to interpret the initial 1 (uint8) or
     2 (uint16) bytes as data length (RFC7227).
 
-  - **string \[fixed-length="\<length in bytes\>" |
+  - **string \[fixed-length="\<length in bytes\>    |
     embedded-length="1|2|uint8|uint16"\]**  
     A **printable** variable-length string (without a \\0
     null-termination). The **fixed-length** attribute permits to adjust
@@ -754,7 +754,7 @@ Examples:
     </option>
     </define>
 
-To test the option definition, the "wicked test" call can be used:
+To test the option definition, the "wicked test    call can be used:
 
     wicked test dhcp4 --request - eth1 <<EOF
      <request type= offer">
@@ -836,11 +836,11 @@ The configuration for the hostname updater might look like this:
 
 ``` 
  <system-updater name= hostname">
-" <script name="backup" command="@wicked_extensionsdir@/hostname backup"/>
-" <script name="restore" command="@wicked_extensionsdir@/hostname restore"/>
-" <script name="install" command="@wicked_extensionsdir@/hostname install"/>
-" <script name="install" command="@wicked_extensionsdir@/hostname remove"/>
-" </system-updater>
+    <script name="backup" command="@wicked_extensionsdir@/hostname backup"/>
+    <script name="restore" command="@wicked_extensionsdir@/hostname restore"/>
+    <script name="install" command="@wicked_extensionsdir@/hostname install"/>
+    <script name="install" command="@wicked_extensionsdir@/hostname remove"/>
+    </system-updater>
 ```
 
 Currently, **wicked** supports **generic** and **hostname** system
@@ -860,9 +860,9 @@ firmware.
 
 ``` 
  <netif-firmware-discovery name= ibft">
- <script name= show-config" command="@wicked_extensionsdir@/ibft" />
- <script name= list-ifnames" command="@wicked_extensionsdir@/ibft -l" />
-" </netif-firmware-discovery>
+ <script name= show-config    command="@wicked_extensionsdir@/ibft" />
+ <script name= list-ifnames    command="@wicked_extensionsdir@/ibft -l" />
+    </netif-firmware-discovery>
 ```
 
 When looking for firmware interface configuration, **wicked** will

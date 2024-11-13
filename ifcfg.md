@@ -103,7 +103,7 @@ addresses**.
     
       - **6to4**  
           
-        to set up *IPv6* tunnel interfaces running in the "6to4" mode.  
+        to set up *IPv6* tunnel interfaces running in the "6to4    mode.  
         See also **ifcfg-tunnel(5)** manual page.
     
       -   
@@ -113,7 +113,7 @@ addresses**.
         setup and IP configuration of the interface in ifup. The bonding
         script handles the link layer settings itself at enslave time.
         See also ifcfg-bonding(5) man page. Note: Do not use to just
-        skip the IP setup -- use BOOTPROTO="static" without any
+        skip the IP setup -- use BOOTPROTO="static    without any
         addresses in the IPADDR variables (or routes) instead.
 
 
@@ -180,7 +180,7 @@ device.
     of the IP address (dhcp, ...) and duplicate IP address detection
     (enabled by default), it is required in some cases to continue the
     setup without to consider the link detection (carrier), e.g. in
-    well-known static "router like" setups. You may want to disable also
+    well-known static "router like    setups. You may want to disable also
     the duplicate IP detection (see **CHECK\_DUPLICATE\_IP** and the
     **ifsysctl(5)** manual page).
 
@@ -189,7 +189,7 @@ set to **yes**, wicked waits until link has been detected before it
 continues with further steps. When set to **no**, wicked is permitted to
 continue earlier, without to wait for a link in a usable state. When set
 to **auto** (default), an internal logic is applied causing to use a
-"no" for tun/tap devices (which require a driver daemon) and for bridges
+"no    for tun/tap devices (which require a driver daemon) and for bridges
 with enabled STP and without any ports. In other cases, it behaves as
 "yes".
 
@@ -230,7 +230,7 @@ off') or also when the link is not up.
     autoconf sysctl (address autoconf) is enabled.
 
   - **CHECK\_DUPLICATE\_IP { yes | no }**  
-    Whether to detect duplicate IPv4 addresses or not. Set to "no" to
+    Whether to detect duplicate IPv4 addresses or not. Set to "no    to
     disable it. By default, duplicate IPv4 addresses checks are enabled
     on ARP capable devices.
 
@@ -276,8 +276,8 @@ Permits a service name or template which will be completed with
 interface name as its argument, e.g.:
 
   
-POST\_UP\_SCRIPT="systemd:my-eth-post-up.service"  
-POST\_UP\_SCRIPT="systemd:my-post-up@.service"  
+POST\_UP\_SCRIPT="systemd:my-eth-post-up.service     
+POST\_UP\_SCRIPT="systemd:my-post-up@.service     
 
 On *pre-up* and *post-up* actions the service is started, on *pre-down*
 and *post-down* the service will be stopped.
@@ -292,11 +292,11 @@ Permits to specify a script or script directory either as an absolute
 path or relative to the @wicked\_configdir@/scripts directory, e.g.:
 
   
-POST\_UP\_SCRIPT="wicked:post-up"  
-POST\_UP\_SCRIPT="wicked:post-up/script1"  
-POST\_UP\_SCRIPT="wicked:/path/to/my-script-or-dir"  
+POST\_UP\_SCRIPT="wicked:post-up     
+POST\_UP\_SCRIPT="wicked:post-up/script1     
+POST\_UP\_SCRIPT="wicked:/path/to/my-script-or-dir     
 
-The script is executed as "*$script $action $interface*" with the
+The script is executed as "*$script $action $interface*    with the
 pre-up, post-up, pre-down, post-down actions corresponding with the
 variable name.
 
@@ -306,8 +306,8 @@ Permits to specify a script or script directory either as an absolute
 path or relative to the /etc/sysconfig/network/scripts directory, e.g.:
 
   
-POST\_UP\_SCRIPT="compat:suse:post-up-script1"  
-POST\_UP\_SCRIPT="compat:suse:/path/to/my-script-or-dir"  
+POST\_UP\_SCRIPT="compat:suse:post-up-script1     
+POST\_UP\_SCRIPT="compat:suse:/path/to/my-script-or-dir     
 
 The script is executed as "*$script $interface $interface -o $action*"
 with the pre-up, post-up, pre-down, post-down actions corresponding with
@@ -316,7 +316,7 @@ the variable name.
 **Note: The script scheme must be specified as a safeguard** to not
 execute any old and not-compatible sysconfig ifup scripts (which may
 depend on different files, internal state, ...). Once the script has
-been adopted, prepend e.g. the "compat:suse:" scheme to activate.
+been adopted, prepend e.g. the "compat:suse:    scheme to activate.
 
   - **FIREWALL** {**yes**|no}  
     Permits to disable the execution of the firewall extension scripts
