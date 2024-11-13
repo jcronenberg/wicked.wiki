@@ -74,7 +74,7 @@ The configuration file is an XML document; its root node must be called
     
     The default is to use **@wicked\_piddir@, mode 0755.**
     
-        " <statedir path="@wicked_statedir@" mode="0755" />
+        <statedir path="@wicked_statedir@" mode="0755" />
 
 
   - **statedir**  
@@ -89,7 +89,7 @@ The configuration file is an XML document; its root node must be called
     
     The default is to use **@wicked\_statedir@, mode 0755.**
     
-        " <statedir path="@wicked_statedir@" mode="0755" />
+        <statedir path="@wicked_statedir@" mode="0755" />
 
 
   - **storedir**  
@@ -103,7 +103,7 @@ The configuration file is an XML document; its root node must be called
     
     The default is to use **@wicked\_storedir@, mode 0755.**
     
-        " <statedir path="@wicked_storedir@" mode="0755" />
+        <statedir path="@wicked_storedir@" mode="0755" />
 
 ## Miscellaneous
 
@@ -137,10 +137,10 @@ recognized:
 
 Here's what the default configuration looks like:
 
-    " <dbus>
-    " <service name="org.opensuse.Network" />
-    " <schema name="@wicked_schemadir@/wicked.xml" />
-    " </dbus>
+    <dbus>
+    <service name="org.opensuse.Network" />
+    <schema name="@wicked_schemadir@/wicked.xml" />
+    </dbus>
 
 # CLIENT ONLY OPTIONS
 
@@ -170,11 +170,11 @@ will pick the platform default it was compiled on.
 
 The default configuration is this:
 
-    " <sources>
-    " <ifconfig location="firmware:" />
-    " <ifconfig location="compat:" />
-    " <ifconfig location="wicked:" />
-    " </sources>
+    <sources>
+    <ifconfig location="firmware:" />
+    <ifconfig location="compat:" />
+    <ifconfig location="wicked:" />
+    </sources>
 
 # ADDRESS CONFIGURATION OPTIONS
 
@@ -263,21 +263,21 @@ the ARP settings for AUTO4 or DHCP4, add the **\<arp\>** node as child
 of the corresponding **\<config\>\<addrconf\>\<auto4\>** or
 **\<config\>\<addrconf\>\<dhcp4\>** node.
 
-    " <arp>
-    " <verify>
-    " <count></count>
-    " <retries></retries>
-    " <interval>
-    " <min></min>
-    " <max></max>
-    " </interval>
-    " </verify>
-    " <notify>
-    " <count></count>
-    " <interval></interval>
-    " <retries></retries>
-    " </notify>
-    " </arp>
+    <arp>
+    <verify>
+    <count></count>
+    <retries></retries>
+    <interval>
+    <min></min>
+    <max></max>
+    </interval>
+    </verify>
+    <notify>
+    <count></count>
+    <interval></interval>
+    <retries></retries>
+    </notify>
+    </arp>
 
   - **count**  
     This element can specify the number of ARP packets send.
@@ -296,21 +296,21 @@ of the corresponding **\<config\>\<addrconf\>\<auto4\>** or
 The DHCP4 client can be configured through the options listed below. All
 of them must be nested in the config node like this:
 
-    " <addrconf>
-    " <dhcp4>
-    " ...
-    " </dhcp4>
-    " </addrconf>
+    <addrconf>
+    <dhcp4>
+    ...
+    </dhcp4>
+    </addrconf>
 
 or inside a device name context like:
 
-    " <addrconf>
-    " <dhcp4>
-    " <device name="eth0" >
-    " ...
-    " </device>
-    " </dhcp4>
-    " </addrconf>
+    <addrconf>
+    <dhcp4>
+    <device name="eth0" >
+    ...
+    </device>
+    </dhcp4>
+    </addrconf>
 
   - **create-cid**  
     Specifies the standard client-id type to use:
@@ -412,9 +412,9 @@ Use Prohibition:
     information from 192.168.8.10 if available, and fall back to
     192.168.8.7 if not:
     
-        " <prefer-server ip="192.168.8.1" weight="never" />
-        " <prefer-server mac="02:03:04:05:06:07" weight="always" />
-        " <prefer-server ip="192.168.8.7" weight="50" />
+        <prefer-server ip="192.168.8.1" weight="never" />
+        <prefer-server mac="02:03:04:05:06:07" weight="always" />
+        <prefer-server ip="192.168.8.7" weight="50" />
 
 
   - **allow-update**  
@@ -462,21 +462,21 @@ request at https://fate.suse.com/ or https://features.opensuse.org/
 The DHCP6 client can be configured through the options listed below. All
 of them must be nested in the config node like this:
 
-    " <addrconf>
-    " <dhcp6>
-    " ...
-    " </dhcp6>
-    " </addrconf>
+    <addrconf>
+    <dhcp6>
+    ...
+    </dhcp6>
+    </addrconf>
 
 or inside a device name context like:
 
-    " <addrconf>
-    " <dhcp6>
-    " <device name="eth0" >
-    " ...
-    " </device>
-    " </dhcp6>
-    " </addrconf>
+    <addrconf>
+    <dhcp6>
+    <device name="eth0" >
+    ...
+    </device>
+    </dhcp6>
+    </addrconf>
 
   - **default-duid**  
     DHCPv6 uses a so-called DUID to identify a DHCP client and an IAID,
@@ -490,12 +490,12 @@ The **default-duid** element permits to override this behavior and
 either specify an explicit DUID as a string of colon separated hex
 octets, e.g.:
 
-    " <default-duid>00:03:00:01:02:00:00:00:00:02</default-duid>
+    <default-duid>00:03:00:01:02:00:00:00:00:02</default-duid>
 
 or an advise which duid type to construct or import expressed in a child
 element:
 
-    " <default-duid><duid type element/></default-duid>
+    <default-duid><duid type element/></default-duid>
 
 using one of the following duid type elements:
 
@@ -504,9 +504,9 @@ using one of the following duid type elements:
     Permits to specify the link/hardware type and address in its
     **hardware** and **address** elements, e.g.:
     
-        " <llt>
-        " <hardware>ethernet</hardware><address>02:00:00:00:00:02</address>
-        " </llt>
+        <llt>
+        <hardware>ethernet</hardware><address>02:00:00:00:00:02</address>
+        </llt>
     
     Without arguments, wicked will create the duid-llt using the
     hardware type and address of the actual device that requests a
@@ -520,10 +520,10 @@ using one of the following duid type elements:
     the **enterprise-number** and **identifier** elements, e.g. using
     IANA number 7057 assigned to SUSE:
     
-        " <en>
-        " <enterprise-number>7057</enterprise-number>
-        " <identifier>02:00:00:00:00:02</identifier>
-        " </en>
+        <en>
+        <enterprise-number>7057</enterprise-number>
+        <identifier>02:00:00:00:00:02</identifier>
+        </en>
 
 
   - **ll**, DUID type 3, Link-layer address (without time):  
@@ -534,18 +534,18 @@ using one of the following duid type elements:
     
     Permits to specify the effective UUID to use, e.g.:
     
-        " <uuid>80d732e7-b8dc-45ef-bdae-f9f5e6925cef</uuid>
+        <uuid>80d732e7-b8dc-45ef-bdae-f9f5e6925cef</uuid>
     
     or import it from /etc/machine-id file:
     
-        " <uuid><machine-id/></uuid>
+        <uuid><machine-id/></uuid>
         or using an explicit path to the machine-id file:
-        " <uuid><machine-id>/etc/machine-id</machine-id></uuid>
+        <uuid><machine-id>/etc/machine-id</machine-id></uuid>
     
     or the DMI product id (problematic, may be not available or not
     unique):
     
-        " <uuid><dmi-product-id/></uuid>
+        <uuid><dmi-product-id/></uuid>
     
     Without arguments, wicked will try to import the machine-id with a
     fallback to the DMI product id when no machine-id file exists.
@@ -610,9 +610,9 @@ command permits to review and modify the duid as needed.
     always use the information from the second (if available), and fall
     back to the third if not:
     
-        " <prefer-server id="00:03:00:01:02:03:04:05:06:07" weight="never" />
-        " <prefer-server ip="2001:DB8::1" weight="always" />
-        " <prefer-server ip="2001:DB8::2" weight="50" />
+        <prefer-server id="00:03:00:01:02:03:04:05:06:07" weight="never" />
+        <prefer-server ip="2001:DB8::1" weight="always" />
+        <prefer-server ip="2001:DB8::2" weight="50" />
 
 
   - **allow-update**  
@@ -713,57 +713,57 @@ data of the type node (\<type\>string\</type\>).
 
 Examples:
 
-    " <!--
-    " global or device specific definitions of dhcp4/dhcp6 options
-    " under <config><addrconf><dhcp4or <config><addrconf><dhcp6>
-    " -->
-    " <define>
-    " <option>
-    " <code>224</code>
-    " <name>foo-server</name>
-    " <type>ipv4-address</type>
-    " </option>
-    " <option>
-    " <code>225</code>
-    " <name>foo-path</name>
-    " <string/>
-    " </option>
-    " <option>
-    " <code>250</code>
-    " <array>
-    " <name>route</name>
-    " <struct>
-    " <member>
-    " <name>destination</name>
-    " <ipv4-prefix/>
-    " </member>
-    " <member>
-    " <name>gateway</name>
-    " <ipv4-address/>
-    " </member>
-    " </struct>
-    " </array>
-    " </option>
-    " <option>
-    " <code>251</code>
-    " <name>six-addresses</code>
-    " <array>
-    " <name>ip</name>
-    " <ipv6-address/>
-    " </array>
-    " </option>
-    " </define>
+    <!--
+    global or device specific definitions of dhcp4/dhcp6 options
+    under <config><addrconf><dhcp4or <config><addrconf><dhcp6>
+    -->
+    <define>
+    <option>
+    <code>224</code>
+    <name>foo-server</name>
+    <type>ipv4-address</type>
+    </option>
+    <option>
+    <code>225</code>
+    <name>foo-path</name>
+    <string/>
+    </option>
+    <option>
+    <code>250</code>
+    <array>
+    <name>route</name>
+    <struct>
+    <member>
+    <name>destination</name>
+    <ipv4-prefix/>
+    </member>
+    <member>
+    <name>gateway</name>
+    <ipv4-address/>
+    </member>
+    </struct>
+    </array>
+    </option>
+    <option>
+    <code>251</code>
+    <name>six-addresses</code>
+    <array>
+    <name>ip</name>
+    <ipv6-address/>
+    </array>
+    </option>
+    </define>
 
 To test the option definition, the "wicked test" call can be used:
 
-    " wicked test dhcp4 --request - eth1 <<EOF
+    wicked test dhcp4 --request - eth1 <<EOF
      <request type= offer">
-    " <request-options>
-    " <option>224</option>
-    " <option>test-cls-routes</option>
-    " </request-options>
-    " </request>
-    " EOF
+    <request-options>
+    <option>224</option>
+    <option>test-cls-routes</option>
+    </request-options>
+    </request>
+    EOF
 
 before adding the option requests to the ifcfg or xml configuration and
 restarting wickedd ("rcwickedd restart") to apply to the supplicant.
@@ -813,8 +813,8 @@ commands and shell scripts. All of these extensions are declared in
     
     An example would look like this:
     
-        " <script name="install"
-        " command="@wicked_extensionsdir@/hostname install"/>
+        <script name="install"
+        command="@wicked_extensionsdir@/hostname install"/>
     
     When defining script extensions, it is possible to define additional
     environment variables that get passed to the script. This mechanism
