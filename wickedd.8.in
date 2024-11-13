@@ -1,0 +1,126 @@
+.TH WICKEDD 8 "16 July 2012
+.SH NAME
+wickedd \- network management daemon
+.SH SYNOPSIS
+.BI "wickedd [" options "]
+.PP
+.\" ----------------------------------------
+.SH DESCRIPTION
+\fBwickedd\fP provides a service for managing network interfaces. It monitors the
+system's interfaces by retrieving relevant information from the kernel
+via netlink, sysfs and other interfaces.
+.PP
+It can be accessed via a DBus service, which can be used to reconfigure
+interfaces, bring them up or take them down.
+.\" ----------------------------------------
+.SH COMPONENTS
+.TP
+Additionally to the main \fBwickedd\fR daemon, \fBwicked\fR framework provides several helper daemons and supplicants:
+.PP
+.TS
+box;
+l|l
+lb|lb.
+Component	Description
+=
+wickedd-nanny	Event driven policy daemon responsible for hotplugging.
+wickedd-dhcp6	DHCPv6 client supplicant
+wickedd-dhcp4	DHCPv4 client supplicant
+wickedd-auto4	IPv4 autoip supplicant
+.TE
+.PP
+Further, it communicates also with external supplicants:
+.TS
+box;
+l|l
+lb|lb.
+Supplicant	Description
+=
+wpa-supplicant	Wireless (WPA) support
+.TE
+.\" modem-manager	modem support
+.PP
+.\" ----------------------------------------
+.SH OPTIONS
+.TP
+\fB\-\-help\fP
+Show available options and exit.
+.TP
+\fB\-\-version\fP
+Show name and version.
+.TP
+.BI "\-\-config " filename
+By default, the daemon reads its configuration from
+\fB@wicked_configdir@/server.xml\fP. The \fB\-\-config\fP
+options allows you to specify a different configuration file.
+.TP
+.BI "\-\-debug " facility
+Enable debugging for \fIfacility\fP. By specifying \fBmost\fP
+as the debug facility, most useful debug options will be enabled.
+You can also specify several facilities, separated by commas.
+Prepending a minus will turn off the specified facility. For
+instance, to enable all debugging facilities except reporting of
+events, use \fB"all,-events"\fP.
+.IP
+The list of available facilities can be obtained using
+\fB"\-\-debug help"\fP.
+.TP
+.BI "\-\-log-level " level
+Set log \fIlevel\fP to one of
+<\fIerror\fP|\fIwarning\fP|\fInotice\fP|\fIinfo\fP|\fIdebug\fP>.
+.TP
+.BI "\-\-log-target " target
+Set log \fItarget\fP to one of <\fIstderr\fP|\fIsyslog\fP>,
+optionally followed by a colon and target specific details.
+
+.in +4n
+.IR stderr "[:" options "]"
+with the following options:
+.in +4n
+.I pid
+include program pid in each message
+.in
+
+.IR syslog "[:" facility "[:" options "]]"
+with following facilities:
+.in +4n
+.IR user ", " daemon ", " local0 " .. " local7
+.in
+and options:
+.in +4n
+.I perror
+log the message to stderr as well
+.in
+
+.TP
+\fB\-\-foreground\fP
+Tell the daemon to not background itself at startup.
+.TP
+\fB\-\-recover\fP
+By default, wickedd does not read previously saved state when starting.
+With this options set, wickedd will load any saved state and recover
+valid address configuration.
+.TP
+.BI "\-\-systemd "
+Forces wickedd to use the syslog target for logging. This also forces
+wickedd to not report any transient return codes.
+.TP
+.PP
+.\" ----------------------------------------
+.SH FILES
+.TP
+.B @wicked_configdir@/server.xml
+specifies the global configuration of the daemon. This file may pull
+in additional configuration data from the same directory.
+.TP
+.B @wicked_piddir@/wicked.pid
+Location of the PID file written by the daemon when backgrounding
+itself. The pid directory be changed in the configuration file.
+.SH "SEE ALSO"
+\fBwicked\fP(8), \fBwicked-config\fP(5), \fBwicked\fP(5).
+.SH COPYRIGHT
+Copyright (C) 2014 SUSE LINUX Products GmbH, Nuernberg, Germany.
+.SH BUGS
+Please report bugs as described at <@PACKAGE_BUGREPORT@>
+.SH AUTHORS
+Olaf Kirch
