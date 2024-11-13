@@ -24,10 +24,10 @@ simply redefine the variable in the appropriate ifcfg- file.
     this would occur during a running X session, your DISPLAY variable
     could be screwed up and you won't be able to open new windows
     anymore, then this should be "no". If it happens during booting it
-    won't be a problem and you can safely say "yes    here. For a roaming
-    notebook with X kept running, "no    makes more sense.
+    won't be a problem and you can safely say "yes" here. For a roaming
+    notebook with X kept running, "no" makes more sense.
 
-  - **DHCLIENT\_HOSTNAME\_OPTION **{***AUTO*\***|**<a host name>**|
+  - **DHCLIENT\_HOSTNAME\_OPTION **{***AUTO*\***|**\<a host name\>**|
     }  
     Specifies the hostname option field when DHCPv4 client sends
     messages. Some DHCP servers will update nameserver entries (dynamic
@@ -56,7 +56,7 @@ simply redefine the variable in the appropriate ifcfg- file.
     Qualify relative sub-domains/hostname in the
     DHCLIENT\_HOSTNAME\_OPTION variable adding a final dot ('foo.bar'
     -\'foo.bar.'). When disabled, the DHCP server may append it's
-    update domain the host- name (e.g. 'foo.bar' ->
+    update domain the host- name (e.g. 'foo.bar' -\>
     'foo.bar.example.net').
 
   - **DHCLIENT\_FQDN\_ENCODE {***yes*\***|**no**}**  
@@ -98,7 +98,7 @@ simply redefine the variable in the appropriate ifcfg- file.
     class identifiers, but most DHCP clients/servers aren't compliant
     with the specification and send/expect a single string without
     proper RFC3004 length-value tuple format instead. When set to
-    "rfc3004    DHCLIENT\_USER\_CLASS\_ID\[SUFFIX\] permit an RFC
+    "rfc3004" DHCLIENT\_USER\_CLASS\_ID\[SUFFIX\] permit an RFC
     compliant array, otherwise DHCLIENT\_USER\_CLASS\_ID is used as
     string.
 
@@ -122,7 +122,7 @@ simply redefine the variable in the appropriate ifcfg- file.
     This setting controls whether the DHCP client should try to use DHCP
     settings provided in its last lease when the DHCP-server is not
     reachable and the lease hasn't expired yet. Set this variable to
-    "no    to disable the fallback to the last lease.
+    "no" to disable the fallback to the last lease.
 
   - **DHCLIENT\_RELEASE\_BEFORE\_QUIT **{**yes**|**no\***}  
     Send a DHCPRELEASE to the server (sign off the address)? This may
@@ -161,9 +161,9 @@ simply redefine the variable in the appropriate ifcfg- file.
     netconfig).
 
 When empty, default settings configured in wicked-config(5) or built-in
-defaults are used. The special "default", "all", and "none    sets enable
+defaults are used. The special "default", "all", and "none" sets enable
 to request none, the built-in default set or all supported options,
-respectively. A "no-    or "-" in the front of a facility name permit to
+respectively. A "no-" or "-" in the front of a facility name permit to
 remove/disable it from the currently applied set, e.g. "default,-nis"
 disables request for nis options. More specific variables as
 DHCLIENT\_SET\_DEFAULT\_ROUTE,DHCLIENT\_SET\_HOSTNAME or the MTU option
@@ -181,7 +181,7 @@ possible to disable.
   - **DHCLIENT6\_MODE **{**auto\***|**info**|**managed**|**prefix**}  
     This option allows to specify the request mode used by the DHCPv6
     client when the BOOTPROTO is set to dhcp or dhcp6, and overrides the
-    "Managed Address Configuration    and the "Other Configuration" flags
+    "Managed Address Configuration" and the "Other Configuration" flags
     provided by the IPv6 router its Router Advertisement (RA) for the
     network connected to this interface.
     
@@ -227,10 +227,10 @@ possible to disable.
     this would occur during a running X session, your DISPLAY variable
     could be screwed up and you won't be able to open new windows
     anymore, then this should be "no". If it happens during booting it
-    won't be a problem and you can safely say "yes    here. For a roaming
-    notebook with X kept running, "no    makes more sense.
+    won't be a problem and you can safely say "yes" here. For a roaming
+    notebook with X kept running, "no" makes more sense.
 
-  - **DHCLIENT6\_HOSTNAME\_OPTION {***AUTO*\***|**<a host name>**|
+  - **DHCLIENT6\_HOSTNAME\_OPTION {***AUTO*\***|**\<a host name\>**|
     }**  
     Specifies the hostname option field when DHCPv6 client sends
     messages. Some DHCP servers will update nameserver entries (dynamic
@@ -255,7 +255,7 @@ possible to disable.
     Qualify relative sub-domains/hostname in the
     DHCLIENT6\_HOSTNAME\_OPTION variable adding a final dot ('foo.bar'
     -\'foo.bar.'). When disabled, the DHCP server may append it's
-    update domain the host- name (e.g. 'foo.bar' ->
+    update domain the host- name (e.g. 'foo.bar' -\>
     'foo.bar.example.net').
 
   - **DHCLIENT6\_CLIENT\_ID**  
@@ -280,7 +280,7 @@ possible to disable.
     This setting controls whether DHCPv6 client should try to use
     settings provided in its last lease when the DHCPv6-server is not
     reachable and the lease hasn't expired yet. Set this variable to
-    "no    to disable the fallback to the last lease.
+    "no" to disable the fallback to the last lease.
 
   - **DHCLIENT6\_REFRESH\_LEASE {yes,no\*}**  
     When ifup is called, the system or wickedd has been restarted or the
@@ -288,11 +288,11 @@ possible to disable.
     there is a valid lease available, DHCPv6 protocol is using
     (depending on IPv6 router RA and DHCLIENT6\_MODE variable):
     
-        - information-request in info mode ("other-config    without IP address)
+        - information-request in info mode ("other-config" without IP address)
         - rebind message if the lease contains (also) a prefix for delegations
         - confirm message if the lease contains an ("managed") IP address
 
-While information-request and rebind provide "other-config    (dns,ntp and
+While information-request and rebind provide "other-config" (dns,ntp and
 other options) and extend the lifetimes, a confirm reply provides only a
 status (code) whether the lease IP address(es) are still appropriate to
 the link.
@@ -332,9 +332,9 @@ to refresh lease options and extend the lifetimes.
     netconfig).
 
 When empty, default settings configured in wicked-config(5) or built-in
-defaults are used. The special "default", "all", and "none    sets enable
+defaults are used. The special "default", "all", and "none" sets enable
 to request none, the built-in default set or all supported options,
-respectively. A "no-    or "-" in the front of a facility name permit to
+respectively. A "no-" or "-" in the front of a facility name permit to
 remove/disable it from the currently applied set, e.g. "default,-nis"
 disables request for nis options. The more specific variable
 DHCLIENT6\_SET\_HOSTNAME has higher precedence.
@@ -345,7 +345,7 @@ Copyright (C) 2014 SUSE LINUX Products GmbH, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at <@PACKAGE\_BUGREPORT@>
+Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
 
 # AUTHOR
 

@@ -10,7 +10,7 @@ ifcfg-ppp - interface ppp configuration
 
 # PPP Interfaces
 
-To setup a PPP interface you need a configuration file ifcfg-ppp<X>
+To setup a PPP interface you need a configuration file ifcfg-ppp\<X\>
 (hint: an arbitrary name might be used for ppp device e.g. dsl0 for DSL
 connection) with the usual network settings. But you must add additional
 variables:
@@ -225,7 +225,7 @@ Copyright (C) 2016 SUSE Linux GmbH, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at <@PACKAGE\_BUGREPORT@>
+Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
 
 # AUTHOR
 

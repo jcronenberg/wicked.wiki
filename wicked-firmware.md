@@ -64,14 +64,14 @@ wicked firmware - manage netif-firmware-discovery extensions
     
         # wicked firmware extensions -F xml redfish
         <config>
-          <netif-firmware-discovery name="redfish    enabled="false"/>
+          <netif-firmware-discovery name="redfish" enabled="false"/>
         </config>
     
         # wicked firmware extensions -F xml -E ibft
         <config>
           <netif-firmware-discovery name="ibft">
-            <script name="show-config    command="@wicked_extensionsdir@/ibft"/>
-            <script name="list-ifnames    command="@wicked_extensionsdir@/ibft -l"/>
+            <script name="show-config" command="@wicked_extensionsdir@/ibft"/>
+            <script name="list-ifnames" command="@wicked_extensionsdir@/ibft -l"/>
           </netif-firmware-discovery>
         </config>
 
@@ -136,7 +136,7 @@ Copyright (C) 2023 SUSE LLC
 
 # BUGS
 
-Please report bugs as described at <@PACKAGE\_BUGREPORT@>
+Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
 
 # SEE ALSO
 

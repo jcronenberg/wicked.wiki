@@ -40,7 +40,7 @@ on network **ifdown** requests.
 
 # BUGS
 
-Please report bugs as described at <@PACKAGE\_BUGREPORT@>
+Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
 
 # AUTHOR
 

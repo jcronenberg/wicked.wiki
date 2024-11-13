@@ -42,9 +42,9 @@ appropriate config files by hand for now.
 These variables can used in ip tunnel config files:
 
   - **TUNNEL**  
-    Here you have to set the tunnel protocol. This may be "sit    for IPv6
-    over IPv4 tunnel, "gre    for universal IPv4 tunnel, "ipip" for IPv4
-    over IPv4 tunnel and "tap    or "tun" for the user space program
+    Here you have to set the tunnel protocol. This may be "sit" for IPv6
+    over IPv4 tunnel, "gre" for universal IPv4 tunnel, "ipip" for IPv4
+    over IPv4 tunnel and "tap" or "tun" for the user space program
     driven tunnels.
 
   - **TUNNEL\_LOCAL\_IPADDR**  
@@ -77,13 +77,13 @@ These variables can used in ip tunnel config files:
     incompatible with this option: tunnelling with a fixed TTL always
     makes PMTU discovery.
 
-  - **TUNNEL\_GRE\_FLAGS <iseq | oseq | icsum | ocsum>**  
+  - **TUNNEL\_GRE\_FLAGS \<iseq | oseq | icsum | ocsum\>**  
     Permits to specify a space separated list of flags to enable
     sequencing and checksums for incoming and outgoing tunneled packets.
 
-  - **TUNNEL\_GRE\_IKEY <key>**  
+  - **TUNNEL\_GRE\_IKEY \<key\>**  
 
-  - **TUNNEL\_GRE\_OKEY <key>**  
+  - **TUNNEL\_GRE\_OKEY \<key\>**  
     Permits to use of keyed GRE using the specified key for incoming and
     outgoing tunneled packets in IPv4 dotted quad IP address notation or
     as a number.
@@ -186,7 +186,7 @@ Copyright (C) 2014 SUSE LINUX Products GmbH, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at <@PACKAGE\_BUGREPORT@>
+Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
 
 # AUTHORS
 

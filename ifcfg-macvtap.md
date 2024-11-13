@@ -19,13 +19,13 @@ It may contain the optional
 
   - **MACVTAP\_MODE**  
     variable that may be set to one of the following supported modes:
-    "private", "vepa", "bridge    and "pass-through/passthru". The default
+    "private", "vepa", "bridge" and "pass-through/passthru". The default
     mode is "vepa".
 
 You may also use the
 
   - **MACVTAP\_FLAG**  
-    variable to set the "nopromisc    flag. By default, this flag is not
+    variable to set the "nopromisc" flag. By default, this flag is not
     set.
 
 An ifcfg- file for the interface specified by **MACVTAP\_DEVICE** must
@@ -53,7 +53,7 @@ Copyright (C) 2014 SUSE LINUX Products GmbH, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at <@PACKAGE\_BUGREPORT@>
+Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
 
 # AUTHORS
 

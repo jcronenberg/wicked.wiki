@@ -49,7 +49,7 @@ addresses**.
         not shut down by default. Use this mode when you use a root
         filesystem via network or want to avoid interface shutdown. To
         force a nfsroot interface down, use either **wicked ifdown
-        --force device-down <interface>** or **ifdown <interface\-o
+        --force device-down \<interface\>** or **ifdown \<interface\-o
         force**.
     
       - **off**  
@@ -71,7 +71,7 @@ addresses**.
           
         A fixed addresses specified in **IPADDR** and related variables
         and static routing as defined in **routes** and
-        **ifroute-**<*interface name*\files is configured. This
+        **ifroute-**\<*interface name*\files is configured. This
         option does *not* prevent from getting dynamic IPv6 addresses
         and routes from Router Advertisements, though.
     
@@ -103,7 +103,7 @@ addresses**.
     
       - **6to4**  
           
-        to set up *IPv6* tunnel interfaces running in the "6to4    mode.  
+        to set up *IPv6* tunnel interfaces running in the "6to4" mode.  
         See also **ifcfg-tunnel(5)** manual page.
     
       -   
@@ -113,12 +113,12 @@ addresses**.
         setup and IP configuration of the interface in ifup. The bonding
         script handles the link layer settings itself at enslave time.
         See also ifcfg-bonding(5) man page. Note: Do not use to just
-        skip the IP setup -- use BOOTPROTO="static    without any
+        skip the IP setup -- use BOOTPROTO="static" without any
         addresses in the IPADDR variables (or routes) instead.
 
 
   - ***IPADDR***\[*suffix*\] {*IPv4*|*IPv6*}\[***/***PREFIXLEN**\]  
-    IP address, either IPv4 or IPv6. You may add **/<prefixlength>**
+    IP address, either IPv4 or IPv6. You may add **/\<prefixlength\>**
     in both cases and omit **NETMASK** or **PREFIXLEN.** If you need
     more then one IP address use this variable multiple times with
     different suffixes added. See section **Multiple addresses** below.
@@ -180,7 +180,7 @@ device.
     of the IP address (dhcp, ...) and duplicate IP address detection
     (enabled by default), it is required in some cases to continue the
     setup without to consider the link detection (carrier), e.g. in
-    well-known static "router like    setups. You may want to disable also
+    well-known static "router like" setups. You may want to disable also
     the duplicate IP detection (see **CHECK\_DUPLICATE\_IP** and the
     **ifsysctl(5)** manual page).
 
@@ -189,7 +189,7 @@ set to **yes**, wicked waits until link has been detected before it
 continues with further steps. When set to **no**, wicked is permitted to
 continue earlier, without to wait for a link in a usable state. When set
 to **auto** (default), an internal logic is applied causing to use a
-"no    for tun/tap devices (which require a driver daemon) and for bridges
+"no" for tun/tap devices (which require a driver daemon) and for bridges
 with enabled STP and without any ports. In other cases, it behaves as
 "yes".
 
@@ -209,7 +209,7 @@ with enabled STP and without any ports. In other cases, it behaves as
     available options. If the option string starts with a '-' (e.g. '-K
     iface rx on'), then the second word in the string will be replaced
     with the current interface name. Otherwise (e.g. 'autoneg off speed
-    10') ifup prepends '-s <interface>'. The optional variable suffix
+    10') ifup prepends '-s \<interface\>'. The optional variable suffix
     can be used to apply every setting separately, e.g.:
 
 ETHTOOL\_OPTIONS='autoneg off speed 10' ETHTOOL\_OPTIONS\_gro='-K iface
@@ -230,7 +230,7 @@ off') or also when the link is not up.
     autoconf sysctl (address autoconf) is enabled.
 
   - **CHECK\_DUPLICATE\_IP { yes | no }**  
-    Whether to detect duplicate IPv4 addresses or not. Set to "no    to
+    Whether to detect duplicate IPv4 addresses or not. Set to "no" to
     disable it. By default, duplicate IPv4 addresses checks are enabled
     on ARP capable devices.
 
@@ -270,14 +270,14 @@ check requires a connected/usable link and skipped when it is not (see
 
 Wicked supports multiple schemes for the scripts.
 
-\- *systemd:<service.name>"* scheme:
+\- *systemd:\<service.name\>"* scheme:
 
 Permits a service name or template which will be completed with
 interface name as its argument, e.g.:
 
   
-POST\_UP\_SCRIPT="systemd:my-eth-post-up.service     
-POST\_UP\_SCRIPT="systemd:my-post-up@.service     
+POST\_UP\_SCRIPT="systemd:my-eth-post-up.service"  
+POST\_UP\_SCRIPT="systemd:my-post-up@.service"  
 
 On *pre-up* and *post-up* actions the service is started, on *pre-down*
 and *post-down* the service will be stopped.
@@ -286,28 +286,28 @@ The service should make use of an device service unit binding
 *BindsTo=sys-subsystem-net-devices-%i.device* so it gets stopped, when
 the device suddenly disappears. See also man **systemd.unit(5)**.
 
-\- *wicked:<script>* scheme:
+\- *wicked:\<script\>* scheme:
 
 Permits to specify a script or script directory either as an absolute
 path or relative to the @wicked\_configdir@/scripts directory, e.g.:
 
   
-POST\_UP\_SCRIPT="wicked:post-up     
-POST\_UP\_SCRIPT="wicked:post-up/script1     
-POST\_UP\_SCRIPT="wicked:/path/to/my-script-or-dir     
+POST\_UP\_SCRIPT="wicked:post-up"  
+POST\_UP\_SCRIPT="wicked:post-up/script1"  
+POST\_UP\_SCRIPT="wicked:/path/to/my-script-or-dir"  
 
-The script is executed as "*$script $action $interface*    with the
+The script is executed as "*$script $action $interface*" with the
 pre-up, post-up, pre-down, post-down actions corresponding with the
 variable name.
 
-\- *compat:suse:<script>* scheme:
+\- *compat:suse:\<script\>* scheme:
 
 Permits to specify a script or script directory either as an absolute
 path or relative to the /etc/sysconfig/network/scripts directory, e.g.:
 
   
-POST\_UP\_SCRIPT="compat:suse:post-up-script1     
-POST\_UP\_SCRIPT="compat:suse:/path/to/my-script-or-dir     
+POST\_UP\_SCRIPT="compat:suse:post-up-script1"  
+POST\_UP\_SCRIPT="compat:suse:/path/to/my-script-or-dir"  
 
 The script is executed as "*$script $interface $interface -o $action*"
 with the pre-up, post-up, pre-down, post-down actions corresponding with
@@ -316,7 +316,7 @@ the variable name.
 **Note: The script scheme must be specified as a safeguard** to not
 execute any old and not-compatible sysconfig ifup scripts (which may
 depend on different files, internal state, ...). Once the script has
-been adopted, prepend e.g. the "compat:suse:    scheme to activate.
+been adopted, prepend e.g. the "compat:suse:" scheme to activate.
 
   - **FIREWALL** {**yes**|no}  
     Permits to disable the execution of the firewall extension scripts
@@ -376,7 +376,7 @@ Copyright (C) 2004-2015 SUSE LINUX GmbH, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at <@PACKAGE\_BUGREPORT@>
+Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
 
 # AUTHOR
 

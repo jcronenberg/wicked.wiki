@@ -8,7 +8,7 @@ ifcfg-team - interface team configuration
 
 # Team Interfaces
 
-To setup a team interface you need a configuration file ifcfg-team<X>
+To setup a team interface you need a configuration file ifcfg-team\<X\>
 with the usual network settings. But you must add additional variables
 
   - `TEAM_DEBUG_LEVEL`  
@@ -355,7 +355,7 @@ Copyright (C) 2015-2022 SUSE LLC
 
 # BUGS
 
-Please report bugs as described at <@PACKAGE\_BUGREPORT@>
+Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
 
 # SEE ALSO
 

@@ -5,9 +5,9 @@ it's device driver.
 
 # SYNOPSIS
 
-**wicked ethtool** *<interface>*
+**wicked ethtool** *\<interface\>*
 
-**<** *--action* **\[** *arguments* **\]** **>**
+**\<** *--action* **\[** *arguments* **\]** **\>**
 
 # NOTATION
 
@@ -68,11 +68,11 @@ option, e.g. specified advertise modes for autonegotiation.
   - **--get-coalesce**  
     Query interrupt rate information for a NIC.
 
-  - **--set-priv-flags <priv-flags\<on|off>**  
+  - **--set-priv-flags \<priv-flags\\<on|off\>**  
     Enable/disable private flags defined by the NIC driver.
 
 
-    #wicked ethtool eth0 --set-priv-flags disable-tpe-recovery on
+    " #wicked ethtool eth0 --set-priv-flags disable-tpe-recovery on
     	Note: Private flags are NIC driver specific, The flag in the example above
     	tested on Emulex OneConnect NIC
     --set-link-settings <setting-name<value>
@@ -117,58 +117,58 @@ option, e.g. specified advertise modes for autonegotiation.
     
     mdix <mdi|mdi-x|auto-mdi|auto-mdi-x>
     Set mdi type for a port:
-    #wicked ethtool eth1 --set-link-settings mdix auto-mdi-x
+    " #wicked ethtool eth1 --set-link-settings mdix auto-mdi-x
     
     phy-address <0-255>
     Configure MDIO address of PHY:
-    #wicked ethtool eth0 --set-link-settings phy-address 0
+    " #wicked ethtool eth0 --set-link-settings phy-address 0
     
     transceiver <internal|external>
     Configure transceiver type:
-    #wicked ethtool eth0 --set-link-settings transceiver internal
+    " #wicked ethtool eth0 --set-link-settings transceiver internal
     
     --set-features <feature-name on|off>
     Enable or disable device specific protocol offload and feature settings:
-    #wicked ethtool eth0 --set-features rx-gro on
+    " #wicked ethtool eth0 --set-features rx-gro on
     --set-eee
     Configure eee related settings:
     eee <on|off>
     Enable/disable eee settings:
-    #wicked ethtool eth0 --set-eee eee on
+    " #wicked ethtool eth0 --set-eee eee on
     
     tx-lpi <on|off>
     Configure tx low power idle settings:
-    #wicked ethtool eth0 --set-eee tx-lpi on
+    " #wicked ethtool eth0 --set-eee tx-lpi on
     
     tx-timer <N>
     Set interface(in microseconds) delays prior to asserting its tx lpi:
-    #wicked ethtool eth0 --set-eee tx-timer 100
+    " #wicked ethtool eth0 --set-eee tx-timer 100
     
     advertise <mode,...>
     Configure speeds for which the device should advertise EEE capabilities:
-    #wicked ethtool eth0 --set-eee advertise 100baseT-Half,100baseT-Full
+    " #wicked ethtool eth0 --set-eee advertise 100baseT-Half,100baseT-Full
     --set-channels <rx|tx|other|combined<N>
     Configure rx/tx queue use by the NIC:
-    #wicked ethtool eth0 --set-channels combined 4
+    " #wicked ethtool eth0 --set-channels combined 4
     
     --set-ring <rx|tx|rx-jumbo|rx-mini<N>
     Configure rx/tx queue size use by the NIC:
-    #wicked ethtool eth0 --set-ring rx 2
+    " #wicked ethtool eth0 --set-ring rx 2
     
     --set-coalesce <coalesce-name<on|off|N>
     Configure interrupts rate settings of NIC:
-    #wicked ethtool eth0 --set-coalesce rx-usecs 10
-    #wicked ethtool eth0 --set-coalesce adaptive-rx on
+    " #wicked ethtool eth0 --set-coalesce rx-usecs 10
+    " #wicked ethtool eth0 --set-coalesce adaptive-rx on
     
     --set-wol
     Configure wake-on-lan settings:
     options <list of options with or without comma-separated >
-    #wicked ethtool eth1 --set-wol options pumba
-    #wicked ethtool eth1 --set-wol options p,u,m,b,a
-    #wicked ethtool eth0 --set-wol options phy,unicast,multicast,broadcast,magic
+    " #wicked ethtool eth1 --set-wol options pumba
+    " #wicked ethtool eth1 --set-wol options p,u,m,b,a
+    " #wicked ethtool eth0 --set-wol options phy,unicast,multicast,broadcast,magic
     sopass <a colon-separated bytes in hex>
     Set the SecureOn™ password:
-    #wicked ethtool eth0 --set-wol sopass 02:42:ca:66:ce:a8
+    " #wicked ethtool eth0 --set-wol sopass 02:42:ca:66:ce:a8
 
 # COPYRIGHT
 
@@ -176,7 +176,7 @@ Copyright (c) 2018 SUSE LINUX GmbH, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at <@PACKAGE\_BUGREPORT@>
+Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
 
 # AUTHORS
 

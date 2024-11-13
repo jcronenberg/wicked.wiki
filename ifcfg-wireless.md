@@ -313,7 +313,7 @@ Some examples of different configuration types supported at the moment:
     To show all visible SSIDs and KEY-MGMTs, you can use e.g.:
 
 ``` 
-    wicked show-xml wlan0 | wicked xpath --reference 'object/wireless/scan-results/bss' 'ssid="%{ssid}    key-mgmt="%{?rsn/key-management} %{?wpa/key-management}"'
+    wicked show-xml wlan0 | wicked xpath --reference 'object/wireless/scan-results/bss' 'ssid="%{ssid}" key-mgmt="%{?rsn/key-management} %{?wpa/key-management}"'
 ```
 
 ## Open network configuration
@@ -441,7 +441,7 @@ Copyright (C) 2014-2022 SUSE LLC
 
 # BUGS
 
-Please report bugs as described at <@PACKAGE\_BUGREPORT@>
+Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
 
 # SEE ALSO
 

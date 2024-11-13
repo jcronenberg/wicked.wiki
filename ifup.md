@@ -7,8 +7,8 @@ ifprobe - checks if the configuration for the interface has changed
 
 # SYNOPSIS
 
-**if{up,down,status,probe}** **\[** *<configuration-name>* **\]**
-*<interface>* **\[-o** *options* **\]**
+**if{up,down,status,probe}** **\[** *\<configuration-name\>* **\]**
+*\<interface\>* **\[-o** *options* **\]**
 
 # NOTATION
 
@@ -41,11 +41,11 @@ properly.
 **ifprobe** checks if any of the configuration files for this interface
 have been changed since the interface is up.
 
-**<interface>** is the network interface name.  
+**\<interface\>** is the network interface name.  
 The network interface names of physical network devices are assigned by
 the kernel and may be modified by **udev**(7) rules.
 
-*<configuration-name>* This optional parameter exists for
+*\<configuration-name\>* This optional parameter exists for
 compatibility reasons only and is not used.
 
 # OPTIONS
@@ -72,7 +72,7 @@ The script itself.
 
 General configuration options. See section GENERAL VARIABLES below.
 
-*/etc/sysconfig/network/ifcfg- <configuration-name>*
+*/etc/sysconfig/network/ifcfg- \<configuration-name\>*
 
 The files containing the configuration of the devices. An example that
 shows a typical configuration with the name **ifcfg-eth0**:
@@ -86,7 +86,7 @@ STARTMODE=onboot
 BOOTPROTO=static
 ```
 
-*/etc/sysconfig/network/ifroute- <configuration-name>*
+*/etc/sysconfig/network/ifroute- \<configuration-name\>*
 
 You can specify individual routes for every configuration in these
 files. See routes (5) for a detailed description.
@@ -117,7 +117,7 @@ Copyright (C) 2014 SUSE LINUX Products GmbH, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at <@PACKAGE\_BUGREPORT@>
+Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
 
 # AUTHORS
 
