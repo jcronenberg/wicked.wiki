@@ -24,7 +24,7 @@ add additional variables:
 
   - **BRIDGE\_AGEINGTIME \<time\>**  
     This option sets the ethernet address ageing time, in seconds. After
-    \<time\> seconds of not having seen a frame coming from a certain
+    \<time\seconds of not having seen a frame coming from a certain
     address, the bridge will delete that address from the forwarding
     database. Setting ageing time to zero makes all entries permanent.
 

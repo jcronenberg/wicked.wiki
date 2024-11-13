@@ -55,7 +55,7 @@ simply redefine the variable in the appropriate ifcfg- file.
   - **DHCLIENT\_FQDN\_QUALIFY {***yes*\***|**no**}**  
     Qualify relative sub-domains/hostname in the
     DHCLIENT\_HOSTNAME\_OPTION variable adding a final dot ('foo.bar'
-    -\> 'foo.bar.'). When disabled, the DHCP server may append it's
+    -\'foo.bar.'). When disabled, the DHCP server may append it's
     update domain the host- name (e.g. 'foo.bar' -\>
     'foo.bar.example.net').
 
@@ -254,7 +254,7 @@ possible to disable.
   - **DHCLIENT6\_FQDN\_QUALIFY {***yes*\***|**no**}**  
     Qualify relative sub-domains/hostname in the
     DHCLIENT6\_HOSTNAME\_OPTION variable adding a final dot ('foo.bar'
-    -\> 'foo.bar.'). When disabled, the DHCP server may append it's
+    -\'foo.bar.'). When disabled, the DHCP server may append it's
     update domain the host- name (e.g. 'foo.bar' -\>
     'foo.bar.example.net').
 

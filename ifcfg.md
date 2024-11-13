@@ -49,7 +49,7 @@ addresses**.
         not shut down by default. Use this mode when you use a root
         filesystem via network or want to avoid interface shutdown. To
         force a nfsroot interface down, use either **wicked ifdown
-        --force device-down \<interface\>** or **ifdown \<interface\> -o
+        --force device-down \<interface\>** or **ifdown \<interface\-o
         force**.
     
       - **off**  
@@ -61,7 +61,6 @@ addresses**.
     See **wicked-config**(5) for instructions how to enable it.  
     Without nanny, an *ifup* call performs a one-shot setup (obsolete).
 
-<!-- end list -->
 
   - **BOOTPROTO
     **{**static\***|**dhcp**|**dhcp4**|**dhcp6**|**autoip**|**dhcp+autoip**|**auto6**|**6to4**|**none**}  
@@ -72,7 +71,7 @@ addresses**.
           
         A fixed addresses specified in **IPADDR** and related variables
         and static routing as defined in **routes** and
-        **ifroute-**\<*interface name*\> files is configured. This
+        **ifroute-**\<*interface name*\files is configured. This
         option does *not* prevent from getting dynamic IPv6 addresses
         and routes from Router Advertisements, though.
     
@@ -117,7 +116,6 @@ addresses**.
         skip the IP setup -- use BOOTPROTO="static" without any
         addresses in the IPADDR variables (or routes) instead.
 
-<!-- end list -->
 
   - ***IPADDR***\[*suffix*\] {*IPv4*|*IPv6*}\[***/***PREFIXLEN**\]  
     IP address, either IPv4 or IPv6. You may add **/\<prefixlength\>**
@@ -262,7 +260,6 @@ check requires a connected/usable link and skipped when it is not (see
     These are used to set up interface bonding. See **ifcfg-bonding**
     **(5)** manual page.
 
-<!-- end list -->
 
   - **PRE\_UP\_SCRIPT**, **POST\_UP\_SCRIPT**, **PRE\_DOWN\_SCRIPT** and
     **POST\_DOWN\_SCRIPT**  
@@ -351,7 +348,6 @@ or reboot.
     and the  
     **netconfig(8)** manual page.
 
-<!-- end list -->
 
   - */etc/sysconfig/network/dhcp*  
 

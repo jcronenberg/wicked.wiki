@@ -14,7 +14,7 @@ to apply static routing policy rules while setup of the given interface.
 
 The currently assigned rules can be seen by issuing:
 
-> **ip -4 rule show ;** **ip -6 rule show**
+**ip -4 rule show ;** **ip -6 rule show**
 
 # SYNTAX
 

@@ -91,16 +91,14 @@ the following bond specific variables:
               - **miimon**=\[msec\]: enables the monitoring using
                 specified interval
             
-            >   - **use\_carrier**=\[**1**|0\]: 0 reverts from
-            >     netif-carrier to MII/ethtool
-            > 
-            > <!-- end list -->
-            > 
-            >   - **updelay**=\[msec\]: link-up detection delay
-            > 
-            > <!-- end list -->
-            > 
-            >   - **downdelay**=\[msec\]: link-down detection delay
+              - **use\_carrier**=\[**1**|0\]: 0 reverts from
+                netif-carrier to MII/ethtool
+            
+            
+              - **updelay**=\[msec\]: link-up detection delay
+            
+            
+              - **downdelay**=\[msec\]: link-down detection delay
         
           - ARP link monitoring (*active-backup*, *balance-rr*,
             *balance-xor*, *broadcast*):
@@ -108,19 +106,17 @@ the following bond specific variables:
               - **arp\_interval**=\[msec\]: enables the monitoring using
                 specified interval
             
-            <!-- end list -->
             
               - **arp\_ip\_target**=\[x.x.x.x\[,...\]\]: comma-separated
                 IPv4 address to monitor
             
-            <!-- end list -->
             
               - **arp\_validate**=\[**`none`** | `active` | `backup` |
                 `all` | `filter` | `filter_active` | `filter_backup`\]:
                 reply validation and filtering (*active-backup*)
             
-            >   - **arp\_all\_targets**=\[`any` | `all`\] link-up
-            >     consideration (*active-backup*)
+              - **arp\_all\_targets**=\[`any` | `all`\] link-up
+                consideration (*active-backup*)
     
       - Primary port configuration (*active-backup*, *balance-alb*,
         *balance-tlb*):
@@ -128,12 +124,10 @@ the following bond specific variables:
           - **primary**=\[ifname\]: interface name of the
             primary/preferred port
         
-        <!-- end list -->
         
           - **primary\_reselect**=\[**`always`**|`better`|`failure`\]:
             primary reselection policy
         
-        <!-- end list -->
         
           - **active\_slave**=\[ifname\]: volatile runtime option
             enforcing active port change
@@ -143,7 +137,6 @@ the following bond specific variables:
           - **fail\_over\_mac**=\[**`none`** | `active` | `follow`\]:
             MAC address on failover
         
-        <!-- end list -->
         
           - **num\_grat\_arp**,**num\_unsol\_na**=\[0..255\]: peer
             notification count
@@ -154,12 +147,10 @@ the following bond specific variables:
             `layer3+4` | `encap2+3` | `encap3+4`\]: XOR hash type
             (*802.3ad*, *balance-xor*, *balance-tlb*, *balance-alb*)
         
-        <!-- end list -->
         
           - **tlb\_dynamic\_lb**=\[`0`|**`1`**\]: enable flow shuffling
             in favor of hash distribution
         
-        <!-- end list -->
         
           - **lp\_interval**=\[sec\]: learning packets to port peer
             switch sending interval
@@ -169,26 +160,21 @@ the following bond specific variables:
           - **lacp\_rate**=\[**`slow`**|fast\]: LACPDU packet
             transmission rate
         
-        <!-- end list -->
         
           - **ad\_select**=\[**`stable`** | `bandwidth` | `count`\]:
             aggregation selection logic
         
-        <!-- end list -->
         
           - **ad\_user\_port\_key**=\[1..1023\]: custom port-key
         
-        <!-- end list -->
         
           - **ad\_actor\_sys\_prio**=\[1..65535\]: custom system
             priority
         
-        <!-- end list -->
         
           - **ad\_actor\_system**=\[hwaddr\]: actor mac address for
             LACPDU exchanges.
         
-        <!-- end list -->
         
           - **min\_links**=\[uint\]: number of required port links
     
@@ -198,12 +184,10 @@ the following bond specific variables:
             failover, default 1 (*balance-rr*, *active-backup*,
             *balance-tlb* and *balance-alb*)
         
-        <!-- end list -->
         
           - **packets\_per\_slave**=\[0..65535\]: packets to transmit
             before move (*balance-rr*)
         
-        <!-- end list -->
         
           - **all\_slaves\_active**=\[**`0`**|`1`\]: deliver duplicate
             frames on inactive ports (*all modes*)

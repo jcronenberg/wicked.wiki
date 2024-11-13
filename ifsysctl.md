@@ -108,7 +108,7 @@ applicable for this interface) are not overwritten by **wickedd**.
 
   - `net.ipv6.conf.{all,default,interface}.accept_ra`  
     Accept Router Advertisements and perform IPv6 autoconfiguration of
-    the interface if **accept\_ra \> forwarding**.
+    the interface if **accept\_ra \forwarding**.
 
   - `net.ipv6.conf.{all,default,interface}.autoconf`  
     Autoconfigure addresses using Prefix Information in Router

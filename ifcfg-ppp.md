@@ -37,13 +37,13 @@ variables:
 
 **PROVIDER \[filename\]**
 
-> Variable specifying the filename of a provider configuration file in
-> the /etc/sysconfig/network/providers/ directory. The provider file
-> contains provider specific configuration options.
+Variable specifying the filename of a provider configuration file in
+the /etc/sysconfig/network/providers/ directory. The provider file
+contains provider specific configuration options.
 
 **PPPDEBUG {**true**|**false**}**
 
-> Enables pppd instance debug mode.
+Enables pppd instance debug mode.
 
 # PPPoE MODE SPECIFIC OPTIONS
 
@@ -66,115 +66,115 @@ variables:
 
 **DEMAND {**true**|**false**}**
 
-> Initiate the link only when data traffic is present. This option
-> allows the remote IP address to be specified. The interface is
-> initially pre-configured and enabled for IP traffic, but without
-> connection to the peer. Upon traffic the connection to the peer
-> happens along with negotiation, authentication, etc.
-> 
-> Default: false
+Initiate the link only when data traffic is present. This option
+allows the remote IP address to be specified. The interface is
+initially pre-configured and enabled for IP traffic, but without
+connection to the peer. Upon traffic the connection to the peer
+happens along with negotiation, authentication, etc.
+
+Default: false
 
 **IDLETIME \[seconds\]**
 
-> Specifies the time in seconds after which the idle link is
-> disconnected. The link is idle when no data traffic is being sent or
-> received. For more info please refer to pppd(8).
-> 
-> Default: 600
+Specifies the time in seconds after which the idle link is
+disconnected. The link is idle when no data traffic is being sent or
+received. For more info please refer to pppd(8).
+
+Default: 600
 
 **AUTODNS {**true**|**false**}**
 
-> Obtain the DNS server addresses from the peer. The addresses (if any)
-> are passed to the /etc/ppp/ip-up script in the environment variables
-> DNS1 and DNS2, and the environment variable USEPEERDNS will be set to
-> 1. The option requires the MODIFYDNS variable to be set to true in
-> order to take any effect.
-> 
-> Default: true
+Obtain the DNS server addresses from the peer. The addresses (if any)
+are passed to the /etc/ppp/ip-up script in the environment variables
+DNS1 and DNS2, and the environment variable USEPEERDNS will be set to
+1. The option requires the MODIFYDNS variable to be set to true in
+order to take any effect.
+
+Default: true
 
 **DNS1**/**DNS2 \[IP-address\]**
 
-> Specify the DNS server addresses to set in the system with lowered
-> preference than the server provided by the peer, e.g. initiate the
-> connection on dns queries in demand dialing mode, or as fallback when
-> the peer does not provide any dns servers. The servers are applied by
-> wicked using the /etc/ppp/{pre-start,post-stop} scripts.
+Specify the DNS server addresses to set in the system with lowered
+preference than the server provided by the peer, e.g. initiate the
+connection on dns queries in demand dialing mode, or as fallback when
+the peer does not provide any dns servers. The servers are applied by
+wicked using the /etc/ppp/{pre-start,post-stop} scripts.
 
 **MODIFYIP/MODIFYIP6 {**true**|**false**}**
 
-> When user specified local and/or remote IP addresses for the link,
-> this options allows for modification of the user addresses with the
-> addresses negotiated with the peer. In order to set the user addresses
-> prior negotiation with the peer, the DEMAND variable must be set to
-> true. Without this option, the pppd instance will not accept different
-> values in the IPCP negotiation.
-> 
-> Default: true
+When user specified local and/or remote IP addresses for the link,
+this options allows for modification of the user addresses with the
+addresses negotiated with the peer. In order to set the user addresses
+prior negotiation with the peer, the DEMAND variable must be set to
+true. Without this option, the pppd instance will not accept different
+values in the IPCP negotiation.
+
+Default: true
 
 **IPADDR \[IP-address\]**
 
-> IPv4 address to be set as a local IP of the PPP connection.
+IPv4 address to be set as a local IP of the PPP connection.
 
 **REMOTE\_IPADDR \[IP-address\]**
 
-> IPv4 address to be set as a remote IP of the PPP connection.
+IPv4 address to be set as a remote IP of the PPP connection.
 
 **IPADDR6 \[local**interface**identifier\]**
 
-> IPv6 local identifier to be set as a local IP of the PPP connection.
+IPv6 local identifier to be set as a local IP of the PPP connection.
 
 **REMOTE\_IPADDR6 \[remote**interface**identifier\]**
 
-> IPv6 remote identifier to be set as a remote IP of the PPP connection.
+IPv6 remote identifier to be set as a remote IP of the PPP connection.
 
 **MULTILINK {**true**|**false**}**
 
-> Enables the PPP multilink protocol. If supported by the peer, the link
-> created can become part of a bundle between the local system and the
-> peer.
-> 
-> Default: false
+Enables the PPP multilink protocol. If supported by the peer, the link
+created can become part of a bundle between the local system and the
+peer.
+
+Default: false
 
 **ENDPOINT \[discriminator\]**
 
-> Sets the endpoint discriminator sent by local host to the peer during
-> multilink negotiation. For more information please refer to the
-> pppd(8). Must be specified when MULTILINK variable is set to true.
+Sets the endpoint discriminator sent by local host to the peer during
+multilink negotiation. For more information please refer to the
+pppd(8). Must be specified when MULTILINK variable is set to true.
 
 **AUTO\_RECONNECT {**true**|**false**}**
 
-> Instructs the pppd instance to automatically try to reopen the
-> terminated connection when set to true. Otherwise the pppd instance
-> exits immediately after a connection has been made and terminated. The
-> number of attempts can be specified using MAXFAIL variable. The delay
-> between the attempts can be specified using AUTO\_RECONNECT\_DELAY
-> variable.
-> 
-> Default: false
+Instructs the pppd instance to automatically try to reopen the
+terminated connection when set to true. Otherwise the pppd instance
+exits immediately after a connection has been made and terminated. The
+number of attempts can be specified using MAXFAIL variable. The delay
+between the attempts can be specified using AUTO\_RECONNECT\_DELAY
+variable.
+
+Default: false
 
 **AUTO\_RECONNECT\_DELAY \[seconds\]**
 
-> Specifies the number of seconds of the delay between reconnection
-> attempts when AUTO\_RECONNECT variable is set to true.
-> 
-> Default: 15
+Specifies the number of seconds of the delay between reconnection
+attempts when AUTO\_RECONNECT variable is set to true.
+
+Default: 15
 
 **MAXFAIL \[num\]**
 
-> Specifies the number of reconnection attempts to be made by pppd
-> instance when unable to establish the connection.
-> 
-> Default: 10
+Specifies the number of reconnection attempts to be made by pppd
+instance when unable to establish the connection.
+
+Default: 10
 
 **USERNAME \[string\]**
 
-> Specifies the user name used for authenticating the local system to
-> the peer.
+Specifies the user name used for authenticating the local system to
+the peer.
 
 **PASSWORD \[string\]**
 
-> Specifies the user password used for authenticating the local system
-> to the peer.
+Specifies the user password used for authenticating the local system
+to the peer.
 
 # Example
 

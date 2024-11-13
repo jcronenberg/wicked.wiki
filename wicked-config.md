@@ -55,8 +55,8 @@ The configuration file is an XML document; its root node must be called
     This element can be used to refer to an additional XML configuration
     file. When parsing a configuration file, **wicked will traverse
     the** XML hierarchy once, in the order in which elements occur in
-    the file. The file referenced by an **\<include\> element is loaded
-    and parsed** at the time the **\<include\> element is encountered.**
+    the file. The file referenced by an **\<include\element is loaded
+    and parsed** at the time the **\<include\element is encountered.**
     
     Note that the contents of the file will not be "included" in the way
     you would expect this from e.g. a macro preprocessor. Instead, the
@@ -74,9 +74,8 @@ The configuration file is an XML document; its root node must be called
     
     The default is to use **@wicked\_piddir@, mode 0755.**
     
-        " <statedir path="@wicked_statedir@" mode="0755" />
+        <statedir path="@wicked_statedir@" mode="0755" />
 
-<!-- end list -->
 
   - **statedir**  
     This element specifies the location of the directory containing
@@ -90,9 +89,8 @@ The configuration file is an XML document; its root node must be called
     
     The default is to use **@wicked\_statedir@, mode 0755.**
     
-        " <statedir path="@wicked_statedir@" mode="0755" />
+        <statedir path="@wicked_statedir@" mode="0755" />
 
-<!-- end list -->
 
   - **storedir**  
     This element specifies the location of the directory containing
@@ -105,7 +103,7 @@ The configuration file is an XML document; its root node must be called
     
     The default is to use **@wicked\_storedir@, mode 0755.**
     
-        " <statedir path="@wicked_storedir@" mode="0755" />
+        <statedir path="@wicked_storedir@" mode="0755" />
 
 ## Miscellaneous
 
@@ -139,10 +137,10 @@ recognized:
 
 Here's what the default configuration looks like:
 
-    " <dbus>
-    " <service name="org.opensuse.Network" />
-    " <schema name="@wicked_schemadir@/wicked.xml" />
-    " </dbus>
+    <dbus>
+    <service name="org.opensuse.Network" />
+    <schema name="@wicked_schemadir@/wicked.xml" />
+    </dbus>
 
 # CLIENT ONLY OPTIONS
 
@@ -161,22 +159,22 @@ Here's what the default configuration looks like:
 | compat   | Load interface description using legacy ifcfg files |
 | wicked   | Load interface description using native wicked XML  |
 
-> The **firmware** type takes no additional *string* parameter. When
-> specifying either **wicked**, you can optionally specify a directory
-> where to look for XML interface configurations. If no directory is
-> given, the path defaults to **@wicked\_configdir@/ifconfig**. When
-> specifying either **compat**, you can optionally specify the ifcfg
-> flavor, which can be either **suse** or **redhat**. If no flavor is
-> specified, the result is implementation dependent - but usually, it
-> will pick the platform default it was compiled on.
-> 
-> The default configuration is this:
-> 
->     " <sources>
->     " <ifconfig location="firmware:" />
->     " <ifconfig location="compat:" />
->     " <ifconfig location="wicked:" />
->     " </sources>
+The **firmware** type takes no additional *string* parameter. When
+specifying either **wicked**, you can optionally specify a directory
+where to look for XML interface configurations. If no directory is
+given, the path defaults to **@wicked\_configdir@/ifconfig**. When
+specifying either **compat**, you can optionally specify the ifcfg
+flavor, which can be either **suse** or **redhat**. If no flavor is
+specified, the result is implementation dependent - but usually, it
+will pick the platform default it was compiled on.
+
+The default configuration is this:
+
+    <sources>
+    <ifconfig location="firmware:" />
+    <ifconfig location="compat:" />
+    <ifconfig location="wicked:" />
+    </sources>
 
 # ADDRESS CONFIGURATION OPTIONS
 
@@ -236,9 +234,9 @@ which information provided by address configuration to apply.
 | mtu           | adjust interface mtu (dhcp4)                          |
 | boot          | root-path (dhcp4)/boot-url (dhcp6) used in the initrd |
 
-> Note that administrators wishing to support currently unimplemented
-> updaters can do so by configuring external updaters using the
-> **\<system-updater\>** extensions described below.
+Note that administrators wishing to support currently unimplemented
+updaters can do so by configuring external updaters using the
+**\<system-updater\>** extensions described below.
 
   - **dhcp4**  
     This element can be used to control the behavior of the DHCP4
@@ -265,21 +263,21 @@ the ARP settings for AUTO4 or DHCP4, add the **\<arp\>** node as child
 of the corresponding **\<config\>\<addrconf\>\<auto4\>** or
 **\<config\>\<addrconf\>\<dhcp4\>** node.
 
-    " <arp>
-    " <verify>
-    " <count></count>
-    " <retries></retries>
-    " <interval>
-    " <min></min>
-    " <max></max>
-    " </interval>
-    " </verify>
-    " <notify>
-    " <count></count>
-    " <interval></interval>
-    " <retries></retries>
-    " </notify>
-    " </arp>
+    <arp>
+    <verify>
+    <count></count>
+    <retries></retries>
+    <interval>
+    <min></min>
+    <max></max>
+    </interval>
+    </verify>
+    <notify>
+    <count></count>
+    <interval></interval>
+    <retries></retries>
+    </notify>
+    </arp>
 
   - **count**  
     This element can specify the number of ARP packets send.
@@ -298,21 +296,21 @@ of the corresponding **\<config\>\<addrconf\>\<auto4\>** or
 The DHCP4 client can be configured through the options listed below. All
 of them must be nested in the config node like this:
 
-    " <addrconf>
-    " <dhcp4>
-    " ...
-    " </dhcp4>
-    " </addrconf>
+    <addrconf>
+    <dhcp4>
+    ...
+    </dhcp4>
+    </addrconf>
 
 or inside a device name context like:
 
-    " <addrconf>
-    " <dhcp4>
-    " <device name="eth0" >
-    " ...
-    " </device>
-    " </dhcp4>
-    " </addrconf>
+    <addrconf>
+    <dhcp4>
+    <device name="eth0" >
+    ...
+    </device>
+    </dhcp4>
+    </addrconf>
 
   - **create-cid**  
     Specifies the standard client-id type to use:
@@ -324,12 +322,12 @@ or inside a device name context like:
 | disable | none   | disables creation (custom client-id is send if given) |
 
 When the interface configuration does not provide an explicit client-id
-(DHCLIENT\_CLIENT\_ID in ifcfg files or \<client-id\> xml config/policy
+(DHCLIENT\_CLIENT\_ID in ifcfg files or \<client-id\xml config/policy
 node), wicked will generate a DHCPv4 client-id as specified in this
 option.
 
 When set to **rfc4361**, wicked will create a DHCPv4 client-id using the
-DHCPv6 IAID and DUID (see \<dhcp6\>\<default-duid\> option). This new
+DHCPv6 IAID and DUID (see \<dhcp6\>\<default-duid\option). This new
 rfc4361 client-id is required to perform DDNS updates for ipv4 (A) and
 ipv6 (AAAA) address records in the same DNS zone (domain) and mandatory
 to use on infiniband interfaces.
@@ -360,7 +358,6 @@ lease and/or DNS records, because it is used in the DHCID DNS record
     Specifies the string to be used as the vendor-class option in the
     DHCP request. By default, no vendor-class option is sent.
 
-<!-- end list -->
 
   - **lease-time**  
     Specifies the lease time to request in the DHCP request, in seconds.
@@ -371,7 +368,6 @@ lease and/or DNS records, because it is used in the DHCID DNS record
     
     **" \<lease-time\>3600\</lease-time\>**
 
-<!-- end list -->
 
   - **ignore-rfc3927-1-6**  
     The 169.254.0.0/16 prefix is reserved for dynamic configuration of
@@ -384,7 +380,7 @@ lease and/or DNS records, because it is used in the DHCID DNS record
 Enabling this option causes to ignore the RFC3927 Section 1.6 Alternate
 Use Prohibition:
 
-> **" \<ignore-rfc3927-1-6\>true\</ignore-rfc3927-1-6\>**
+**" \<ignore-rfc3927-1-6\>true\</ignore-rfc3927-1-6\>**
 
   - **ignore-server**  
     Using the **ip attribute of this element, you can specify the** IP
@@ -394,7 +390,6 @@ Use Prohibition:
     **" \<ignore-server ip="192.168.8.1" /\>** **" \<ignore-server
     mac="52:54:00:02:c2:67" /\>**
 
-<!-- end list -->
 
   - **prefer-server**  
     Specify a preferred DHCP server, together with a numeric value
@@ -417,11 +412,10 @@ Use Prohibition:
     information from 192.168.8.10 if available, and fall back to
     192.168.8.7 if not:
     
-        " <prefer-server ip="192.168.8.1" weight="never" />
-        " <prefer-server mac="02:03:04:05:06:07" weight="always" />
-        " <prefer-server ip="192.168.8.7" weight="50" />
+        <prefer-server ip="192.168.8.1" weight="never" />
+        <prefer-server mac="02:03:04:05:06:07" weight="always" />
+        <prefer-server ip="192.168.8.7" weight="50" />
 
-<!-- end list -->
 
   - **allow-update**  
     Specify the list of system services that **wicked will configure
@@ -439,12 +433,12 @@ Use Prohibition:
 | ms-classless  | mscsr | MS classless static route option code 249 (pre RFC 3442) |
 | static-routes | class | Obsolete option 33 requesting static class routes        |
 
-> The RFC 3442 classless static route option provides all routes with a
-> netmask, includes the default routers and has priority over other
-> routing options. By default, wicked requests classless (121) as well
-> as class static routes (33) and the default routers option (3) (when
-> enabled in allow-update) to be compatible to old servers or servers
-> not configured to provide classless, but only a default router option.
+The RFC 3442 classless static route option provides all routes with a
+netmask, includes the default routers and has priority over other
+routing options. By default, wicked requests classless (121) as well
+as class static routes (33) and the default routers option (3) (when
+enabled in allow-update) to be compatible to old servers or servers
+not configured to provide classless, but only a default router option.
 
   - **define**  
     Permits to define list of custom dhcp **option**s not covered by
@@ -468,27 +462,27 @@ request at https://fate.suse.com/ or https://features.opensuse.org/
 The DHCP6 client can be configured through the options listed below. All
 of them must be nested in the config node like this:
 
-    " <addrconf>
-    " <dhcp6>
-    " ...
-    " </dhcp6>
-    " </addrconf>
+    <addrconf>
+    <dhcp6>
+    ...
+    </dhcp6>
+    </addrconf>
 
 or inside a device name context like:
 
-    " <addrconf>
-    " <dhcp6>
-    " <device name="eth0" >
-    " ...
-    " </device>
-    " </dhcp6>
-    " </addrconf>
+    <addrconf>
+    <dhcp6>
+    <device name="eth0" >
+    ...
+    </device>
+    </dhcp6>
+    </addrconf>
 
   - **default-duid**  
     DHCPv6 uses a so-called DUID to identify a DHCP client and an IAID,
     that refers to an interface.  
     DHCPv4 now also defaults to construct its client-id using the DHCPv6
-    IAID and DUID as well (see \<dhcp4\>\<create-cid\> option).  
+    IAID and DUID as well (see \<dhcp4\>\<create-cid\option).  
     By default, **wickedd-dhcp6** will try to generate a DUID based on
     the link layer address (MAC) of the device and time (DUID-LLT).
 
@@ -496,80 +490,79 @@ The **default-duid** element permits to override this behavior and
 either specify an explicit DUID as a string of colon separated hex
 octets, e.g.:
 
-    " <default-duid>00:03:00:01:02:00:00:00:00:02</default-duid>
+    <default-duid>00:03:00:01:02:00:00:00:00:02</default-duid>
 
 or an advise which duid type to construct or import expressed in a child
 element:
 
-    " <default-duid><duid type element/></default-duid>
+    <default-duid><duid type element/></default-duid>
 
 using one of the following duid type elements:
 
->   - **llt**, DUID type 1, Link-layer address plus time:  
->     
->     Permits to specify the link/hardware type and address in its
->     **hardware** and **address** elements, e.g.:
->     
->         " <llt>
->         " <hardware>ethernet</hardware><address>02:00:00:00:00:02</address>
->         " </llt>
->     
->     Without arguments, wicked will create the duid-llt using the
->     hardware type and address of the actual device that requests a
->     duid first. The time inside of the DUID is set automatically to
->     the duid creation time.
-> 
->   - **en**, DUID type 2, Vendor Based on IANA Enterprise Number:  
->     
->     Permits to specify a vendor type DUID-EN based on the IANA
->     assigned enterprise number and an machine identifier specified in
->     the **enterprise-number** and **identifier** elements, e.g. using
->     IANA number 7057 assigned to SUSE:
->     
->         " <en>
->         " <enterprise-number>7057</enterprise-number>
->         " <identifier>02:00:00:00:00:02</identifier>
->         " </en>
-> 
-> <!-- end list -->
-> 
->   - **ll**, DUID type 3, Link-layer address (without time):  
->     
->     Usage is as for type 1 duid llt, the duid does not contain a time.
-> 
->   - **uuid**, DUID type 4, UUID-Based Unique Identifier:  
->     
->     Permits to specify the effective UUID to use, e.g.:
->     
->         " <uuid>80d732e7-b8dc-45ef-bdae-f9f5e6925cef</uuid>
->     
->     or import it from /etc/machine-id file:
->     
->         " <uuid><machine-id/></uuid>
->         or using an explicit path to the machine-id file:
->         " <uuid><machine-id>/etc/machine-id</machine-id></uuid>
->     
->     or the DMI product id (problematic, may be not available or not
->     unique):
->     
->         " <uuid><dmi-product-id/></uuid>
->     
->     Without arguments, wicked will try to import the machine-id with a
->     fallback to the DMI product id when no machine-id file exists.
+  - **llt**, DUID type 1, Link-layer address plus time:  
+    
+    Permits to specify the link/hardware type and address in its
+    **hardware** and **address** elements, e.g.:
+    
+        <llt>
+        <hardware>ethernet</hardware><address>02:00:00:00:00:02</address>
+        </llt>
+    
+    Without arguments, wicked will create the duid-llt using the
+    hardware type and address of the actual device that requests a
+    duid first. The time inside of the DUID is set automatically to
+    the duid creation time.
 
-> Additionally, the **default-duid** element supports a **per-device**
-> attribute. When enabled via **\<default-duid per-device="true"/\>**,
-> wicked changes to a non-standard behavior and maintains a separate
-> duid for each device instead of the same ("default") DUID for all
-> interfaces and a **per device/interface IAID**.
+  - **en**, DUID type 2, Vendor Based on IANA Enterprise Number:  
+    
+    Permits to specify a vendor type DUID-EN based on the IANA
+    assigned enterprise number and an machine identifier specified in
+    the **enterprise-number** and **identifier** elements, e.g. using
+    IANA number 7057 assigned to SUSE:
+    
+        <en>
+        <enterprise-number>7057</enterprise-number>
+        <identifier>02:00:00:00:00:02</identifier>
+        </en>
+
+
+  - **ll**, DUID type 3, Link-layer address (without time):  
+    
+    Usage is as for type 1 duid llt, the duid does not contain a time.
+
+  - **uuid**, DUID type 4, UUID-Based Unique Identifier:  
+    
+    Permits to specify the effective UUID to use, e.g.:
+    
+        <uuid>80d732e7-b8dc-45ef-bdae-f9f5e6925cef</uuid>
+    
+    or import it from /etc/machine-id file:
+    
+        <uuid><machine-id/></uuid>
+        or using an explicit path to the machine-id file:
+        <uuid><machine-id>/etc/machine-id</machine-id></uuid>
+    
+    or the DMI product id (problematic, may be not available or not
+    unique):
+    
+        <uuid><dmi-product-id/></uuid>
+    
+    Without arguments, wicked will try to import the machine-id with a
+    fallback to the DMI product id when no machine-id file exists.
+
+Additionally, the **default-duid** element supports a **per-device**
+attribute. When enabled via **\<default-duid per-device="true"/\>**,
+wicked changes to a non-standard behavior and maintains a separate
+duid for each device instead of the same ("default") DUID for all
+interfaces and a **per device/interface IAID**.
 
 This permits to workaround some special cases, where the hosts should
 appear to the server using multiple identities, that is to behave as
 multiple machines instead as one with multiple interfaces.
 
-> The **wickedd** daemons store the generated DUIDs in
-> **@wicked\_statedir@/duid.xml** file. The **wicked duid** utility
-> command permits to review and modify the duid as needed.
+The **wickedd** daemons store the generated DUIDs in
+**@wicked\_statedir@/duid.xml** file. The **wicked duid** utility
+command permits to review and modify the duid as needed.
 
   - **lease-time**  
     Specifies the lease time to request in the DHCP request, in seconds.
@@ -580,13 +573,11 @@ multiple machines instead as one with multiple interfaces.
     
     **" \<lease-time\>3600\</lease-time\>**
 
-<!-- end list -->
 
   - **release-retransmits**  
     Specifies the number of lease release retransmissions in the range
     1..5. Default is to send up to 5 (REL\_MAX\_RC) retransmissions.
 
-<!-- end list -->
 
   - **info-refresh-time**  
     Specifies a different default for the RFC4242 info refresh time used
@@ -597,7 +588,6 @@ multiple machines instead as one with multiple interfaces.
     ** \<info-refresh-time min= 600"
     max="604800"\>86400\</info-refresh-time\>**
 
-<!-- end list -->
 
   - **prefer-server**  
     Specify a preferred DHCP server, together with a numeric value
@@ -620,11 +610,10 @@ multiple machines instead as one with multiple interfaces.
     always use the information from the second (if available), and fall
     back to the third if not:
     
-        " <prefer-server id="00:03:00:01:02:03:04:05:06:07" weight="never" />
-        " <prefer-server ip="2001:DB8::1" weight="always" />
-        " <prefer-server ip="2001:DB8::2" weight="50" />
+        <prefer-server id="00:03:00:01:02:03:04:05:06:07" weight="never" />
+        <prefer-server ip="2001:DB8::1" weight="always" />
+        <prefer-server ip="2001:DB8::2" weight="50" />
 
-<!-- end list -->
 
   - **allow-update**  
     Specify the list of system services that **wicked** will configure
@@ -642,9 +631,9 @@ multiple machines instead as one with multiple interfaces.
 | tz       | posix time zone (no netconfig module implemented)                   |
 | boot     | boot-url used in the initrd                                         |
 
-> Note: **DHCPv6** protocol does not provide any options to request
-> routing settings, which are applied via a router advertisement (**IPv6
-> RA**).
+Note: **DHCPv6** protocol does not provide any options to request
+routing settings, which are applied via a router advertisement (**IPv6
+RA**).
 
   - **define**  
     Permits to define list of custom dhcp **option**s not covered by
@@ -724,58 +713,57 @@ data of the type node (\<type\>string\</type\>).
 
 Examples:
 
-    " <!--
-    " global or device specific definitions of dhcp4/dhcp6 options
-    " under <config><addrconf><dhcp4> or <config><addrconf><dhcp6>
-    " -->
-    " <define>
-    " <option>
-    " <code>224</code>
-    " <name>foo-server</name>
-    " <type>ipv4-address</type>
-    " </option>
-    " <option>
-    " <code>225</code>
-    " <name>foo-path</name>
-    " <string/>
-    " </option>
-    " <option>
-    " <code>250</code>
-    " <name>test-cls-routes</name> <!-- RFC3442 classless route format -->
-    " <array>
-    " <name>route</name>
-    " <struct>
-    " <member>
-    " <name>destination</name>
-    " <ipv4-prefix/>
-    " </member>
-    " <member>
-    " <name>gateway</name>
-    " <ipv4-address/>
-    " </member>
-    " </struct>
-    " </array>
-    " </option>
-    " <option>
-    " <code>251</code>
-    " <name>six-addresses</code>
-    " <array>
-    " <name>ip</name>
-    " <ipv6-address/>
-    " </array>
-    " </option>
-    " </define>
+    <!--
+    global or device specific definitions of dhcp4/dhcp6 options
+    under <config><addrconf><dhcp4or <config><addrconf><dhcp6>
+    -->
+    <define>
+    <option>
+    <code>224</code>
+    <name>foo-server</name>
+    <type>ipv4-address</type>
+    </option>
+    <option>
+    <code>225</code>
+    <name>foo-path</name>
+    <string/>
+    </option>
+    <option>
+    <code>250</code>
+    <array>
+    <name>route</name>
+    <struct>
+    <member>
+    <name>destination</name>
+    <ipv4-prefix/>
+    </member>
+    <member>
+    <name>gateway</name>
+    <ipv4-address/>
+    </member>
+    </struct>
+    </array>
+    </option>
+    <option>
+    <code>251</code>
+    <name>six-addresses</code>
+    <array>
+    <name>ip</name>
+    <ipv6-address/>
+    </array>
+    </option>
+    </define>
 
 To test the option definition, the "wicked test" call can be used:
 
-    " wicked test dhcp4 --request - eth1 <<EOF
+    wicked test dhcp4 --request - eth1 <<EOF
      <request type= offer">
-    " <request-options>
-    " <option>224</option>
-    " <option>test-cls-routes</option>
-    " </request-options>
-    " </request>
-    " EOF
+    <request-options>
+    <option>224</option>
+    <option>test-cls-routes</option>
+    </request-options>
+    </request>
+    EOF
 
 before adding the option requests to the ifcfg or xml configuration and
 restarting wickedd ("rcwickedd restart") to apply to the supplicant.
@@ -825,8 +813,8 @@ commands and shell scripts. All of these extensions are declared in
     
     An example would look like this:
     
-        " <script name="install"
-        " command="@wicked_extensionsdir@/hostname install"/>
+        <script name="install"
+        command="@wicked_extensionsdir@/hostname install"/>
     
     When defining script extensions, it is possible to define additional
     environment variables that get passed to the script. This mechanism

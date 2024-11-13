@@ -66,7 +66,7 @@ DBus.
 **wicked** supports a set of options common to all subcommands. These
 options must precede the subcommand, as in
 
-    " # wicked --dry-run ifup eth0
+    # wicked --dry-run ifup eth0
 
 Currently, **wicked** supports the following list of options:
 
@@ -125,7 +125,7 @@ number of different modes of operations. In its simplest form, you just
 give it the name of an interface, and it will bring up the interface
 using the stored system configuration:
 
-    " # wicked ifup eth0
+    # wicked ifup eth0
 
 This invocation makes **wicked**:
 
@@ -152,8 +152,8 @@ can provide a configuration by specifying a path prefixed by a supported
 schema. Again, you have to specify the name of the interface to bring
 up, or **all** to bring up all interfaces described in the file:
 
-    " # wicked ifup --ifconfig compat:/etc/sysconfig/network all
-    " # wicked ifup --ifconfig firmware:ibft:ethernet0 all
+    # wicked ifup --ifconfig compat:/etc/sysconfig/network all
+    # wicked ifup --ifconfig firmware:ibft:ethernet0 all
 
 Note that **wicked** attempts to bring up interfaces in a "reasonable
 order": for virtual interfaces like VLANs, bridges or bonds, it will
@@ -233,7 +233,6 @@ The **ifdown** command supports the following options:
     applicable whether the interface is persistent or not. State can be
     one of:
 
-<!-- end list -->
 
     "device-down
     "device-exists
@@ -275,8 +274,8 @@ specified interfaces, use **wicked ifreload**. This command performs
 necessary ifdown/ifup operations and attempts to apply detected
 differences. For additional, see the uses cases below.
 
-    " # wicked ifreload eth0
-    " # wicked ifreload all
+    # wicked ifreload eth0
+    # wicked ifreload all
 
 There are 4 potential ifreload use cases:
 
@@ -331,8 +330,8 @@ wide configuration and so is usable by root only. The show variant, on
 the other hand, deals with runtime configurations of existing interfaces
 only. Thus, it can be used by users.
 
-    " # wicked ifstatus eth0
-    " # wicked ifstatus all
+    # wicked ifstatus eth0
+    # wicked ifstatus all
 
     Example output for loopback interface:
         lo              up
@@ -364,8 +363,8 @@ configuration, internal interface state (cstate) and persistent mode for
 specified interfaces, use **wicked ifcheck**. This command can be
 particularly helpful to script writers.
 
-    " # wicked ifcheck --missed eth0
-    " # wicked ifcheck --missed --changed all
+    # wicked ifcheck --missed eth0
+    # wicked ifcheck --missed --changed all
 
   - **--ifconfig ***pathname*  
     Specify an alternative source of network configuration, instead of
@@ -396,19 +395,18 @@ particularly helpful to script writers.
   - **--state ***state-name*  
     Check if the interface is in the given state. Possible states:
 
-<!-- end list -->
 
-    " none
-    " device-down
-    " device-exists
-    " device-setup
-    " protocols-up
-    " firewall-up
-    " device-up
-    " link-up
-    " link-authenticated
-    " lldp-up
-    " network-up
+    none
+    device-down
+    device-exists
+    device-setup
+    protocols-up
+    firewall-up
+    device-up
+    link-up
+    link-authenticated
+    lldp-up
+    network-up
 
   - **--persistent **  
     Check if the interface is in persistent mode.
@@ -419,11 +417,11 @@ To display all available network configuration files in the internal XML
 format for specified sources (default is all sources), use **wicked
 show-config**. To specify the source, use one of the following:
 
-    " firmware:
-    " compat:
+    firmware:
+    compat:
 
-    " # wicked show-config
-    " # wicked show-config compat:
+    # wicked show-config
+    # wicked show-config compat:
 
 This behavior can be fine-tuned using the following options:
 
@@ -491,87 +489,78 @@ which is used when configured to appear with multiple identities to the
 dhcp servers. See the dhcp6 **default-duid** and dhcp4 create-cid node
 descriptions in the wicked-config(5) manual page.
 
-  - **create \<type\> \[--scope \<ifname\>\] \[--update\]**  
+  - **create \<type\\[--scope \<ifname\>\] \[--update\]**  
     Constructs a DUID of a specific type and when requested used with
     the **--update** option, also store in wicked's persistent duid
     file.
     
       - \- DUID type 1, Link-layer address plus time:  
     
-    <!-- end list -->
     
-        " # wicked duid create llt [ [ifname] | <hwtype> <hwaddr> ]
+        # wicked duid create llt [ [ifname] | <hwtype<hwaddr]
     
-    >   - To specify the hardware address type and address (MAC), use
-    >     e.g.:  
-    > 
-    > <!-- end list -->
-    > 
-    >     " # wicked duid create llt ethernet 02:00:00:00:00:01
-    > 
-    >   - To specify to use the hardware address of an interface, use
-    >     e.g.:  
-    > 
-    > <!-- end list -->
-    > 
-    >     " # wicked duid create llt eth0
-    > 
-    >   - Without arguments, wicked will search for an existing
-    >     interface it can use:  
-    > 
-    > <!-- end list -->
-    > 
-    >     " # wicked duid create llt
-    > 
-    > Currently supported hardware types are ethernet and infiniband.
-    > The time is set to duid creation time (since 2001) automatically.
+      - To specify the hardware address type and address (MAC), use
+        e.g.:  
+    
+    
+        # wicked duid create llt ethernet 02:00:00:00:00:01
+    
+      - To specify to use the hardware address of an interface, use
+        e.g.:  
+    
+    
+        # wicked duid create llt eth0
+    
+      - Without arguments, wicked will search for an existing
+        interface it can use:  
+    
+    
+        # wicked duid create llt
+    
+    Currently supported hardware types are ethernet and infiniband.
+    The time is set to duid creation time (since 2001) automatically.
     
       - \- DUID type 2, Vendor Based on IANA Enterprise Number:  
     
-    <!-- end list -->
     
-        " # wicked duid create en <enterprise-number> <machine-identifier>
+        # wicked duid create en <enterprise-number<machine-identifier>
     
-    > To create a duid en using for example the enterprise number
-    > assigned to SUSE and an opaque unique machine identifier noted as
-    > colon-separated hex bytes, use:
-    > 
-    >     " # wicked duid create en 7057 02:00:00:00:00:02
-    > 
-    >   - See also http://www.iana.org/assignments/enterprise-numbers.  
+    To create a duid en using for example the enterprise number
+    assigned to SUSE and an opaque unique machine identifier noted as
+    colon-separated hex bytes, use:
+    
+        # wicked duid create en 7057 02:00:00:00:00:02
+    
+      - See also http://www.iana.org/assignments/enterprise-numbers.  
     
       - \- DUID type 3, Link-layer address:  
     
-    <!-- end list -->
     
-        " # wicked duid create ll [ [ifname] | <hwtype> <hwaddr> ]
+        # wicked duid create ll [ [ifname] | <hwtype<hwaddr]
     
-    >   - Usage is as for type 1 duid llt, the duid does not contain a
-    >     time.  
+      - Usage is as for type 1 duid llt, the duid does not contain a
+        time.  
     
       - \- DUID type 4, UUID-Based Unique Identifier:  
     
-    <!-- end list -->
     
-        " # wicked duid create uuid [ <uuid> | --machine-id | --product-id ]
+        # wicked duid create uuid [ <uuid| --machine-id | --product-id ]
     
-    > Creates a DUID using specified UUID in its common format format,
-    > by importing the systemd /etc/machine-id file or the DMI product
-    > id uuid (problematic), use e.g.:
-    > 
-    >     " # wicked duid create uuid 35bc57cb-c327-4908-9592-57ad07e8aa77
-    >     " # wicked duid create uuid --machine-id
-    >     " # wicked duid create uuid --product-id
+    Creates a DUID using specified UUID in its common format format,
+    by importing the systemd /etc/machine-id file or the DMI product
+    id uuid (problematic), use e.g.:
+    
+        # wicked duid create uuid 35bc57cb-c327-4908-9592-57ad07e8aa77
+        # wicked duid create uuid --machine-id
+        # wicked duid create uuid --product-id
 
-<!-- end list -->
 
   - **set \[--scope \<ifname\>\] \<duid\>**  
     Stores duid in colon-separated hex bytes notation to the persistent
     duid file, e.g.:
 
-<!-- end list -->
 
-    " # wicked duid set 00:04:8b:69:45:16:ce:fb:4a:1d:b0:3a:c0:02:b6:b7:55:36
+    # wicked duid set 00:04:8b:69:45:16:ce:fb:4a:1d:b0:3a:c0:02:b6:b7:55:36
 
   - **del \[--scope \<ifname\>\]**  
     Deletes the duid stored in the persistent duid file.
@@ -599,7 +588,7 @@ https://tools.ietf.org/html/rfc3315\#section-10
     Constructs an IAID for a given interface and if requested with
     **--update**, also stores it in the persistent iaid file.
 
-  - **set \<ifname\> \<iaid\>**  
+  - **set \<ifname\\<iaid\>**  
     Stores the specified 32bit iaid number for an interface in the
     persistent iaid file.
 
@@ -618,14 +607,14 @@ This command permits to verify/probe IPv4 addresses for duplicates,
 notify/announce about own IP address use to neighbours and ping
 neighbours using ARP requests.
 
-  - **verify \[--count n\] \[--interval ms\] \<ifname\> \<IP
+  - **verify \[--count n\] \[--interval ms\] \<ifname\\<IP
     address\>**  
     Sends given number (default 3) of IPv4 duplicate address detections
     probes in intervals (default random range 1000..2000ms) to verify,
     that given IP address is not already in use on the interface. On a
     reply indicating a duplicate address, status code 4 is returned.
 
-  - **notify \[--count n\] \[--interval ms\] \<ifname\> \<IP
+  - **notify \[--count n\] \[--interval ms\] \<ifname\\<IP
     address\>**  
     Notify about/Announce the use of the IPv4 address to the neighbours
     on an interface by sending a number (default 2) of gratuitous ARP
@@ -633,7 +622,7 @@ neighbours using ARP requests.
     When no notify were sent, the status code 7 is returned.
 
   - **ping \[--count n\] \[--interval ms\] \[--replies n\] \[--timeout
-    ms\] \[--from-ip ip\] \<ifname\> \<IP address\>**  
+    ms\] \[--from-ip ip\] \<ifname\\<IP address\>**  
     ARP ping a neighbour with specified IP address on an interface with
     first or the specified source IP address and an interval (default
     1000ms) between the packets. To limit the number of pings to send,
@@ -718,7 +707,7 @@ In order to print out a list of device/priority pairs of all ports, you
 could invoke **wicked** like this:
 
     "# wicked xpath --reference "/bridge/ports/e" \
-    " "dev=%{device} priority=%{?priority}"
+    "dev=%{device} priority=%{?priority}"
 
 By using the **--reference** option, you instruct **wicked** to loop
 over all XML nodes matching this expression - i.e. the two child nodes

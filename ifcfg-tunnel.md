@@ -16,23 +16,23 @@ ifcfg-tunnel - network tunnel interface configuration
 It is possible to create static IP tunnel interfaces for three different
 protocols:
 
->   - *SIT*  
->     IPv6 over IPv4 tunnel
-> 
->   - *GRE*  
->     universal IPv4 tunnel
-> 
->   - *IPIP*  
->     IPv4 over IPv4 tunnel
+  - *SIT*  
+    IPv6 over IPv4 tunnel
+
+  - *GRE*  
+    universal IPv4 tunnel
+
+  - *IPIP*  
+    IPv4 over IPv4 tunnel
 
 Additionally, creation of user space program driven tunnels using the
 universal TUN/TAP device driver is supported:
 
->   - *TAP*  
->     Ethernet tunnel interface
-> 
->   - *TUN*  
->     Point-to-Point IP tunnel interface
+  - *TAP*  
+    Ethernet tunnel interface
+
+  - *TUN*  
+    Point-to-Point IP tunnel interface
 
 Since there is not yet YaST2 support for creating tunnels one must write
 appropriate config files by hand for now.
@@ -109,7 +109,6 @@ configuration names you may choose the interface names.
     the tunnel is created assign an IP address 10.20.30.40 to it's local
     end. Default filename: *ifcfg-gre1*
 
-<!-- end list -->
 
 ``` 
    STARTMODE='onboot'
@@ -131,7 +130,6 @@ in this case.
     following example also assigns the local IPv6 address
     3ffe:ffff::1234/64: *ifcfg-sit1*
 
-<!-- end list -->
 
 ``` 
    STARTMODE='onboot'
@@ -148,7 +146,6 @@ in this case.
     space programs to operate a tunnel. There are two modes in which the
     interface can be created:
 
-<!-- end list -->
 
 ``` 
   TUN (a Point-to-Point interface using local and remote IP) or

@@ -66,30 +66,30 @@ compatibility reasons only and is not used.
 
 */sbin/ifup*
 
-> The script itself.
+The script itself.
 
 */etc/sysconfig/network/config*
 
-> General configuration options. See section GENERAL VARIABLES below.
+General configuration options. See section GENERAL VARIABLES below.
 
 */etc/sysconfig/network/ifcfg- \<configuration-name\>*
 
-> The files containing the configuration of the devices. An example that
-> shows a typical configuration with the name **ifcfg-eth0**:
-> 
-> ``` 
-> 
-> IPADDRESS=10.10.11.184
-> NETMASK=255.255.0.0
-> BROADCAST=10.10.255.255
-> STARTMODE=onboot
-> BOOTPROTO=static
-> ```
+The files containing the configuration of the devices. An example that
+shows a typical configuration with the name **ifcfg-eth0**:
+
+``` 
+
+IPADDRESS=10.10.11.184
+NETMASK=255.255.0.0
+BROADCAST=10.10.255.255
+STARTMODE=onboot
+BOOTPROTO=static
+```
 
 */etc/sysconfig/network/ifroute- \<configuration-name\>*
 
-> You can specify individual routes for every configuration in these
-> files. See routes (5) for a detailed description.
+You can specify individual routes for every configuration in these
+files. See routes (5) for a detailed description.
 
 # GENERAL VARIABLES
 

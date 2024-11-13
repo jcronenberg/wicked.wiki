@@ -4,7 +4,7 @@ wicked firmware - manage netif-firmware-discovery extensions
 
 # SYNOPSIS
 
-`wicked firmware [options] <action> ...`
+`wicked firmware [options] <action...`
 
 # DESCRIPTION
 

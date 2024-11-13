@@ -16,21 +16,18 @@ add additional variables:
     This option must be set to 'yes' to identify this interface as ovs
     bridge interface.
 
-<!-- end list -->
 
-  - ***OVS\_BRIDGE\_PORT\_DEVICE***\[*_suffix_*\] \<port device name\>  
+  - ***OVS\_BRIDGE\_PORT\_DEVICE***\[*_suffix_*\] \<port device name\ 
     This suffix variable contains the names of port devices to enslave
     into the bridge, each port suffix has to be a unique keyword, e.g.
     \_1 .. \_N.
 
-<!-- end list -->
 
   - ***OVS\_BRIDGE\_VLAN\_PARENT** \<parent device name\>*  
     Permits to create a \`\`fake bridge\`\` referring to the \`\`parent
     bridge\`\` with implicit VLAN on the ports of the \`\`parent
     bridge\`\`.
 
-<!-- end list -->
 
   - ***OVS\_BRIDGE\_VLAN\_TAG** \<vlan tag\>*  
     The 802.1Q VLAN tag or ID used to filter traffic for the \`\`fake

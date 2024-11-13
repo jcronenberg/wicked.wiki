@@ -120,7 +120,7 @@ The network interface name (as identified in the \``hwinfo --netcard`')
 output is:
 
     # ip link show dev usb0
-    11: usb0: <BROADCAST,MULTICAST> mtu 1500 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 1000
+    11: usb0: <BROADCAST,MULTICASTmtu 1500 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 1000
         link/ether 3a:d8:86:7c:01:64 brd ff:ff:ff:ff:ff:ff
 
 The network interface name(s) can be identified/resolved by wicked:
@@ -187,7 +187,7 @@ still active and) stop to consider it in interface setup:
           link:     #11, state down, mtu 1500
           type:     ethernet, hwaddr 3a:d8:86:7c:01:64
     # ip link show dev usb0
-    11: usb0: <BROADCAST,MULTICAST> mtu 1500 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 1000
+    11: usb0: <BROADCAST,MULTICASTmtu 1500 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 1000
         link/ether 3a:d8:86:7c:01:64 brd ff:ff:ff:ff:ff:ff
     # wicked ifreload all
     wicked: ifreload: no configuration changes to reload

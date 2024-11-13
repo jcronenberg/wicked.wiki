@@ -20,7 +20,7 @@ routes for the particular interface while the
 
 The currently assigned routes can be seen by issuing:
 
-> **/sbin/ip -4 route show ;** **/sbin/ip -6 route show**
+**/sbin/ip -4 route show ;** **/sbin/ip -6 route show**
 
 which will give the current (main) routing tables.
 
@@ -63,7 +63,7 @@ the file you are using.
 In **/etc/sysconfig/network/routes** the field is interpreted as no
 interface information available and the gateway is examined if it
 belongs to the same network as a IPADDR in all (currently parsed)
-ifcfg-\<*interface*\> files. The first IP address match is used, so if
+ifcfg-\<*interface*\files. The first IP address match is used, so if
 you have multiple interfaces, such a route may match multiple IP
 addresses and cause unintended behavior.
 

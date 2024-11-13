@@ -25,31 +25,24 @@ variable points this out.
     
       - `\x[0-9A-Fa-F]{2}`: define one byte as hex (`\x0A` for new line)
     
-    <!-- end list -->
     
       - `\[0-9]{1,3}`: define one byte in oktal (`\012` for new line)
     
-    <!-- end list -->
     
       - `\t`: translated to tab (`\x09`)
     
-    <!-- end list -->
     
       - `\n`: translated to new line (`\x0A`)
     
-    <!-- end list -->
     
       - `\r`: translated to carriage return (`\x0D`)
     
-    <!-- end list -->
     
       - `\e`: translated to ESC (`\x1B`)
     
-    <!-- end list -->
     
       - `\\`: become single `\`
     
-    <!-- end list -->
     
       - `\"`: become single `"`
 
@@ -94,62 +87,52 @@ variable points this out.
     
       - PSK key management protocols (require **WIRELESS\_WPA\_PSK**):
     
-    >   - **WPA-PSK**: WPA pre-shared key
-    > 
-    > <!-- end list -->
-    > 
-    >   - **FT-PSK**: Fast BSS Transition (IEEE 802.11r) with pre-shared
-    >     key
-    > 
-    > <!-- end list -->
-    > 
-    >   - **WPA-PSK-SHA256**: Like WPA-PSK but using stronger
-    >     SHA256-based algorithms
-    > 
-    > <!-- end list -->
-    > 
-    >   - **SAE**: Simultaneous authentication of equals
-    > 
-    > <!-- end list -->
-    > 
-    >   - **FT-SAE**: SAE with FT
+      - **WPA-PSK**: WPA pre-shared key
+    
+    
+      - **FT-PSK**: Fast BSS Transition (IEEE 802.11r) with pre-shared
+        key
+    
+    
+      - **WPA-PSK-SHA256**: Like WPA-PSK but using stronger
+        SHA256-based algorithms
+    
+    
+      - **SAE**: Simultaneous authentication of equals
+    
+    
+      - **FT-SAE**: SAE with FT
     
       - EAP key management protocols (require **WIRELESS\_EAP\_MODE**):
     
-    >   - **WPA-EAP**: WPA using EAP authentication
-    > 
-    > <!-- end list -->
-    > 
-    >   - **WPA-EAP-SHA256**: Like WPA-EAP but using stronger
-    >     SHA256-based algorithms
-    > 
-    > <!-- end list -->
-    > 
-    >   - **WPA-EAP-SUITE-B**: Suite B 128-bit level
-    > 
-    > <!-- end list -->
-    > 
-    >   - **WPA-EAP-SUITE-B-192**: Suite B 192-bit level
-    > 
-    > <!-- end list -->
-    > 
-    >   - **FT-EAP**: Fast BSS Transition (IEEE 802.11r) with EAP
-    >     authentication
-    > 
-    > <!-- end list -->
-    > 
-    >   - **FT-EAP-SHA384**: Fast BSS Transition (IEEE 802.11r) with EAP
-    >     authentication and using SHA384
+      - **WPA-EAP**: WPA using EAP authentication
+    
+    
+      - **WPA-EAP-SHA256**: Like WPA-EAP but using stronger
+        SHA256-based algorithms
+    
+    
+      - **WPA-EAP-SUITE-B**: Suite B 128-bit level
+    
+    
+      - **WPA-EAP-SUITE-B-192**: Suite B 192-bit level
+    
+    
+      - **FT-EAP**: Fast BSS Transition (IEEE 802.11r) with EAP
+        authentication
+    
+    
+      - **FT-EAP-SHA384**: Fast BSS Transition (IEEE 802.11r) with EAP
+        authentication and using SHA384
     
       - OPEN network key management protocols:
     
-    >   - **NONE**: WPA is not used; plaintext or static WEP could be
-    >     used
-    > 
-    > <!-- end list -->
-    > 
-    >   - **OWE**: Opportunistic Wireless Encryption (a.k.a. Enhanced
-    >     Open)
+      - **NONE**: WPA is not used; plaintext or static WEP could be
+        used
+    
+    
+      - **OWE**: Opportunistic Wireless Encryption (a.k.a. Enhanced
+        Open)
 
   - `WIRELESS_MODE <MANAGED|AD-HOC|MASTER>`  
     Set the operating mode of the device, which depends on the network
@@ -186,11 +169,9 @@ variable points this out.
     
       - **2.4Ghz**: 2412-2484 Mhz
     
-    <!-- end list -->
     
       - **5Ghz**: 4920-5885 Mhz
     
-    <!-- end list -->
     
       - **6Ghz**: 5935-7115 Mhz
 
@@ -327,7 +308,7 @@ Some examples of different configuration types supported at the moment:
     LINK_REQUIRED=no
 ```
 
-    The scan results are listed in <wireless/scan-results/bss> node of
+    The scan results are listed in <wireless/scan-results/bssnode of
     the `wicked show-xml [ifname]` output.
     To show all visible SSIDs and KEY-MGMTs, you can use e.g.:
 
