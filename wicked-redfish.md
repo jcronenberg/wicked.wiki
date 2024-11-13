@@ -239,7 +239,7 @@ Copyright (C) 2022 SUSE LLC
 
 # BUGS
 
-Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
+Please report bugs as described at <@PACKAGE\_BUGREPORT@>
 
 # SEE ALSO
 

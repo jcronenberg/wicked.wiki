@@ -59,10 +59,10 @@ Further, it communicates also with external supplicants:
 
   - **--log-level ***level*  
     Set log *level* to one of
-    \<*error*|*warning*|*notice*|*info*|*debug*\>.
+    <*error*|*warning*|*notice*|*info*|*debug*>.
 
   - **--log-target ***target*  
-    Set log *target* to one of \<*stderr*|*syslog*\>, optionally
+    Set log *target* to one of <*stderr*|*syslog*>, optionally
     followed by a colon and target specific details.
 
 *stderr*\[:*options*\] with the following options:
@@ -109,7 +109,7 @@ Copyright (C) 2014 SUSE LINUX Products GmbH, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
+Please report bugs as described at <@PACKAGE\_BUGREPORT@>
 
 # AUTHORS
 

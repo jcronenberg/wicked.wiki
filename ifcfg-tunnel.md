@@ -77,13 +77,13 @@ These variables can used in ip tunnel config files:
     incompatible with this option: tunnelling with a fixed TTL always
     makes PMTU discovery.
 
-  - **TUNNEL\_GRE\_FLAGS \<iseq | oseq | icsum | ocsum\>**  
+  - **TUNNEL\_GRE\_FLAGS <iseq | oseq | icsum | ocsum>**  
     Permits to specify a space separated list of flags to enable
     sequencing and checksums for incoming and outgoing tunneled packets.
 
-  - **TUNNEL\_GRE\_IKEY \<key\>**  
+  - **TUNNEL\_GRE\_IKEY <key>**  
 
-  - **TUNNEL\_GRE\_OKEY \<key\>**  
+  - **TUNNEL\_GRE\_OKEY <key>**  
     Permits to use of keyed GRE using the specified key for incoming and
     outgoing tunneled packets in IPv4 dotted quad IP address notation or
     as a number.
@@ -186,7 +186,7 @@ Copyright (C) 2014 SUSE LINUX Products GmbH, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
+Please report bugs as described at <@PACKAGE\_BUGREPORT@>
 
 # AUTHORS
 

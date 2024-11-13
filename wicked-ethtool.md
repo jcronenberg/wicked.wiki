@@ -5,9 +5,9 @@ it's device driver.
 
 # SYNOPSIS
 
-**wicked ethtool** *\<interface\>*
+**wicked ethtool** *<interface>*
 
-**\<** *--action* **\[** *arguments* **\]** **\>**
+**<** *--action* **\[** *arguments* **\]** **>**
 
 # NOTATION
 
@@ -68,7 +68,7 @@ option, e.g. specified advertise modes for autonegotiation.
   - **--get-coalesce**  
     Query interrupt rate information for a NIC.
 
-  - **--set-priv-flags \<priv-flags\\<on|off\>**  
+  - **--set-priv-flags <priv-flags\<on|off>**  
     Enable/disable private flags defined by the NIC driver.
 
 
@@ -176,7 +176,7 @@ Copyright (c) 2018 SUSE LINUX GmbH, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
+Please report bugs as described at <@PACKAGE\_BUGREPORT@>
 
 # AUTHORS
 

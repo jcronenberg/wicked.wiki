@@ -31,14 +31,14 @@ at the end of the interface name is the VLAN ID.
 Preferably the interface name and the configuration file follow the VLAN
 interface name schemes (types), that is either:
 
-ifcfg-**name**.\<**VLAN-ID**\(e.g. ifcfg-*eth0.42*)
+ifcfg-**name**.<**VLAN-ID**\(e.g. ifcfg-*eth0.42*)
 
 or
 
-ifcfg-**vlan**\<**VLAN-ID**\(e.g. ifcfg-*vlan42*)
+ifcfg-**vlan**<**VLAN-ID**\(e.g. ifcfg-*vlan42*)
 
-The ifcfg-**name**.\<**VLAN-ID**\scheme is default on Linux. Note
-also, that the ifcfg-**vlan**\<**VLAN-ID**\scheme makes it impossible
+The ifcfg-**name**.<**VLAN-ID**\scheme is default on Linux. Note
+also, that the ifcfg-**vlan**<**VLAN-ID**\scheme makes it impossible
 to use same VLAN-ID on more than one interface (e.g. ifcfg-eth*0*.42 and
 ifcfg-eth*1*.42).
 
@@ -96,7 +96,7 @@ details.
 
 # BUGS
 
-Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
+Please report bugs as described at <@PACKAGE\_BUGREPORT@>
 
 # AUTHOR
 

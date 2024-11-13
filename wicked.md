@@ -24,10 +24,10 @@ wicked - network management utility
 **wicked \[***global-options***\] getnames \[***options***\]
 ***device***...**  
 **wicked \[***global-options***\] duid \[***options***\]
-\<***action***"\>***...*  
+<***action***">***...*  
 **wicked \[***global-options***\] iaid \[***options***\]
-\<***action***"\>***...*  
-**wicked \[***global-options***\] arp \<***action***\>
+<***action***">***...*  
+**wicked \[***global-options***\] arp <***action***>
 \[***options***"\]***...*  
 **wicked \[***global-options***\] ethtool \[***interface***\] --action
 \[***arguments***"\]***...*  
@@ -77,10 +77,10 @@ Currently, **wicked** supports the following list of options:
 
   - **--log-level ***level*  
     Set log *level* to one of
-    \<*error*|*warning*|*notice*|*info*|*debug*\>.
+    <*error*|*warning*|*notice*|*info*|*debug*>.
 
   - **--log-target ***target*  
-    Set log *target* to one of \<*stderr*|*syslog*\>, optionally
+    Set log *target* to one of <*stderr*|*syslog*>, optionally
     followed by a colon and target specific details.
 
 *stderr*\[:*options*\] with the following options:
@@ -181,20 +181,20 @@ The **ifup** command supports the following options:
     This can be used in conjunction with the special interface name
     **all**, in order to restrict the set of interfaces that will be
     brought up. If this option is given, only those interface
-    configurations are considered that have a control **\<mode\>**
+    configurations are considered that have a control **<mode>**
     element containing the given identifier.
     
-    If the interface does not specify a **\<mode\>** element in its
+    If the interface does not specify a **<mode>** element in its
     control section, then it defaults to **boot**.
 
   - **--boot-stage ***identifier*  
     This can be used in conjunction with the special interface name
     **all**, in order to restrict the set of interfaces that will be
     brought up. If this option is given, only those interface
-    configurations are considered that have a **\<boot-stage\>** element
+    configurations are considered that have a **<boot-stage>** element
     containing the given identifier.
     
-    If the interface does not specify a **\<boot-stage\>** element in
+    If the interface does not specify a **<boot-stage>** element in
     its control section, then it defaults to **default**.
 
   - **--skip-origin ***config***source**  
@@ -465,8 +465,8 @@ programmed into the card's EEPROM, or via its PCI topology.
 
 For the convenience of management applications, **wicked** provides a
 function to retrieve all possible names for an interface names as XML.
-For each device specified on the command line, a **\<names\>** is
-printed, with zero or more **\<name\>** elements.
+For each device specified on the command line, a **<names>** is
+printed, with zero or more **<name>** elements.
 
 The **getnames** command supports the following options:
 
@@ -484,12 +484,12 @@ For complete description, please refer to
 https://tools.ietf.org/html/rfc3315\#section-9
 
 The set, get, create commands also permit to store the duid per-device
-in the persistent duid file using the **--scope \<ifname\>** parameter,
+in the persistent duid file using the **--scope <ifname>** parameter,
 which is used when configured to appear with multiple identities to the
 dhcp servers. See the dhcp6 **default-duid** and dhcp4 create-cid node
 descriptions in the wicked-config(5) manual page.
 
-  - **create \<type\\[--scope \<ifname\>\] \[--update\]**  
+  - **create <type\\[--scope <ifname>\] \[--update\]**  
     Constructs a DUID of a specific type and when requested used with
     the **--update** option, also store in wicked's persistent duid
     file.
@@ -555,17 +555,17 @@ descriptions in the wicked-config(5) manual page.
         # wicked duid create uuid --product-id
 
 
-  - **set \[--scope \<ifname\>\] \<duid\>**  
+  - **set \[--scope <ifname>\] <duid>**  
     Stores duid in colon-separated hex bytes notation to the persistent
     duid file, e.g.:
 
 
     # wicked duid set 00:04:8b:69:45:16:ce:fb:4a:1d:b0:3a:c0:02:b6:b7:55:36
 
-  - **del \[--scope \<ifname\>\]**  
+  - **del \[--scope <ifname>\]**  
     Deletes the duid stored in the persistent duid file.
 
-  - **get \[--scope \<ifname\>\]**  
+  - **get \[--scope <ifname>\]**  
     Retrieves the duid stored in the persistent duid file.
 
   - **dump or** show****  
@@ -584,18 +584,18 @@ iaid file. This command permits to adjust them when/as needed.
 For complete description, please refer to
 https://tools.ietf.org/html/rfc3315\#section-10
 
-  - **create \[--update\] \<ifname\>**  
+  - **create \[--update\] <ifname>**  
     Constructs an IAID for a given interface and if requested with
     **--update**, also stores it in the persistent iaid file.
 
-  - **set \<ifname\\<iaid\>**  
+  - **set <ifname\<iaid>**  
     Stores the specified 32bit iaid number for an interface in the
     persistent iaid file.
 
-  - **del \<ifname\>**  
+  - **del <ifname>**  
     Deletes the IAID of a given interface.
 
-  - **get \<ifname\>**  
+  - **get <ifname>**  
     Retrieves the IAID of a given interface.
 
   - **dump** show****  
@@ -607,22 +607,22 @@ This command permits to verify/probe IPv4 addresses for duplicates,
 notify/announce about own IP address use to neighbours and ping
 neighbours using ARP requests.
 
-  - **verify \[--count n\] \[--interval ms\] \<ifname\\<IP
-    address\>**  
+  - **verify \[--count n\] \[--interval ms\] <ifname\<IP
+    address>**  
     Sends given number (default 3) of IPv4 duplicate address detections
     probes in intervals (default random range 1000..2000ms) to verify,
     that given IP address is not already in use on the interface. On a
     reply indicating a duplicate address, status code 4 is returned.
 
-  - **notify \[--count n\] \[--interval ms\] \<ifname\\<IP
-    address\>**  
+  - **notify \[--count n\] \[--interval ms\] <ifname\<IP
+    address>**  
     Notify about/Announce the use of the IPv4 address to the neighbours
     on an interface by sending a number (default 2) of gratuitous ARP
     requests in the given interval (default 2000ms) between the packets.
     When no notify were sent, the status code 7 is returned.
 
   - **ping \[--count n\] \[--interval ms\] \[--replies n\] \[--timeout
-    ms\] \[--from-ip ip\] \<ifname\\<IP address\>**  
+    ms\] \[--from-ip ip\] <ifname\<IP address>**  
     ARP ping a neighbour with specified IP address on an interface with
     first or the specified source IP address and an interval (default
     1000ms) between the packets. To limit the number of pings to send,
@@ -677,7 +677,7 @@ XML interface description):
     # wicked xpath "vlan_tag=%{/interface/vlan/tag}"
 
 Given a VLAN interface definition, this will expand to the contents of
-the **\<tag\>** element of the VLAN definition. The "path-like    syntax
+the **<tag>** element of the VLAN definition. The "path-like    syntax
 specifies how to traverse the XML tree to find the desired node.
 Assuming the tag is 42, the above command will print **vlan\_tag=42**.
 In case the document contains several VLAN interface definitions, this
@@ -711,7 +711,7 @@ could invoke **wicked** like this:
 
 By using the **--reference** option, you instruct **wicked** to loop
 over all XML nodes matching this expression - i.e. the two child nodes
-of the **\<ports\>** element. For each of them in turn, the xpath
+of the **<ports>** element. For each of them in turn, the xpath
 expression is evaluated *relative to each node*. Note the use of the
 question mark in the **priority** term, marking the field as optional.
 
@@ -725,7 +725,7 @@ Copyright (C) 2018 SUSE LINUX GmbH, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
+Please report bugs as described at <@PACKAGE\_BUGREPORT@>
 
 # AUTHORS
 

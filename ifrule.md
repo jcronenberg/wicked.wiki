@@ -4,12 +4,12 @@ ifrule - configure routing policy rules
 
 # SYNOPSIS
 
-**/etc/sysconfig/network/ifrule-\<*interface*\>**
+**/etc/sysconfig/network/ifrule-<*interface*>**
 
 # DESCRIPTION
 
-The **/etc/sysconfig/network/ifrule-\<*interface*\>** file is parsed
-together with the **/etc/sysconfig/network/ifcfg-\<*interface*\>** file
+The **/etc/sysconfig/network/ifrule-<*interface*>** file is parsed
+together with the **/etc/sysconfig/network/ifcfg-<*interface*>** file
 to apply static routing policy rules while setup of the given interface.
 
 The currently assigned rules can be seen by issuing:
@@ -38,11 +38,11 @@ source IP address.
 
 Custom table id names can be defined in */etc/iproute2/rt\_tables*.
 
-Note: *nat* rules are not supported by current kernels (\>2.6) any more.
+Note: *nat* rules are not supported by current kernels (>2.6) any more.
 
 # FILES
 
-**/etc/sysconfig/network/ifule-\<*interface*\>**
+**/etc/sysconfig/network/ifule-<*interface*>**
 
 # AUTHOR
 
@@ -50,7 +50,7 @@ Note: *nat* rules are not supported by current kernels (\>2.6) any more.
 
 # BUGS
 
-Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
+Please report bugs as described at <@PACKAGE\_BUGREPORT@>
 
 # SEE ALSO
 

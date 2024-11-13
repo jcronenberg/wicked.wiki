@@ -27,7 +27,7 @@ simply redefine the variable in the appropriate ifcfg- file.
     won't be a problem and you can safely say "yes    here. For a roaming
     notebook with X kept running, "no    makes more sense.
 
-  - **DHCLIENT\_HOSTNAME\_OPTION **{***AUTO*\***|**\<a host name\>**|
+  - **DHCLIENT\_HOSTNAME\_OPTION **{***AUTO*\***|**<a host name>**|
     }  
     Specifies the hostname option field when DHCPv4 client sends
     messages. Some DHCP servers will update nameserver entries (dynamic
@@ -56,7 +56,7 @@ simply redefine the variable in the appropriate ifcfg- file.
     Qualify relative sub-domains/hostname in the
     DHCLIENT\_HOSTNAME\_OPTION variable adding a final dot ('foo.bar'
     -\'foo.bar.'). When disabled, the DHCP server may append it's
-    update domain the host- name (e.g. 'foo.bar' -\>
+    update domain the host- name (e.g. 'foo.bar' ->
     'foo.bar.example.net').
 
   - **DHCLIENT\_FQDN\_ENCODE {***yes*\***|**no**}**  
@@ -230,7 +230,7 @@ possible to disable.
     won't be a problem and you can safely say "yes    here. For a roaming
     notebook with X kept running, "no    makes more sense.
 
-  - **DHCLIENT6\_HOSTNAME\_OPTION {***AUTO*\***|**\<a host name\>**|
+  - **DHCLIENT6\_HOSTNAME\_OPTION {***AUTO*\***|**<a host name>**|
     }**  
     Specifies the hostname option field when DHCPv6 client sends
     messages. Some DHCP servers will update nameserver entries (dynamic
@@ -255,7 +255,7 @@ possible to disable.
     Qualify relative sub-domains/hostname in the
     DHCLIENT6\_HOSTNAME\_OPTION variable adding a final dot ('foo.bar'
     -\'foo.bar.'). When disabled, the DHCP server may append it's
-    update domain the host- name (e.g. 'foo.bar' -\>
+    update domain the host- name (e.g. 'foo.bar' ->
     'foo.bar.example.net').
 
   - **DHCLIENT6\_CLIENT\_ID**  
@@ -345,7 +345,7 @@ Copyright (C) 2014 SUSE LINUX Products GmbH, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
+Please report bugs as described at <@PACKAGE\_BUGREPORT@>
 
 # AUTHOR
 

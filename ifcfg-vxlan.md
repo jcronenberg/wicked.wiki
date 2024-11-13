@@ -19,17 +19,17 @@ It may contain also the following options:
     Specifies the VXLAN Network Identifier (Segment Identifier).
 
 
-  - **VXLAN\_DEVICE { \<name\}**  
+  - **VXLAN\_DEVICE { <name\}**  
     Specifies the link device name to use for tunnel endpoint
     communication.
 
 
-  - **VXLAN\_REMOTE\_IP { \<IPv4\| \<IPv6\}**  
+  - **VXLAN\_REMOTE\_IP { <IPv4\| <IPv6\}**  
     Specifies the unicast or multicast destination IP address. A
     multicast address requires a link device in via **VXLAN\_DEVICE**.
 
 
-  - **VXLAN\_LOCAL\_IP { \<IPv4\| \<IPv6\}**  
+  - **VXLAN\_LOCAL\_IP { <IPv4\| <IPv6\}**  
     Specifies source IP address to use in outgoing packets.
 
 
@@ -53,11 +53,11 @@ It may contain also the following options:
     The TOS to set in outgoing packets.
 
 
-  - **VXLAN\_AGEING { 0 | \<secs\}**  
+  - **VXLAN\_AGEING { 0 | <secs\}**  
     Lifetime in seconds of the FDB entries in the kernel.
 
 
-  - **VXLAN\_MAX\_ADDRS { 0 | \<max\}**  
+  - **VXLAN\_MAX\_ADDRS { 0 | <max\}**  
     Maximal number of addresses/entries in the FDB.
 
 
@@ -150,7 +150,7 @@ Copyright (C) 2017 SUSE LINUX, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
+Please report bugs as described at <@PACKAGE\_BUGREPORT@>
 
 # AUTHORS
 

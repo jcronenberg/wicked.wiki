@@ -49,7 +49,7 @@ addresses**.
         not shut down by default. Use this mode when you use a root
         filesystem via network or want to avoid interface shutdown. To
         force a nfsroot interface down, use either **wicked ifdown
-        --force device-down \<interface\>** or **ifdown \<interface\-o
+        --force device-down <interface>** or **ifdown <interface\-o
         force**.
     
       - **off**  
@@ -71,7 +71,7 @@ addresses**.
           
         A fixed addresses specified in **IPADDR** and related variables
         and static routing as defined in **routes** and
-        **ifroute-**\<*interface name*\files is configured. This
+        **ifroute-**<*interface name*\files is configured. This
         option does *not* prevent from getting dynamic IPv6 addresses
         and routes from Router Advertisements, though.
     
@@ -118,7 +118,7 @@ addresses**.
 
 
   - ***IPADDR***\[*suffix*\] {*IPv4*|*IPv6*}\[***/***PREFIXLEN**\]  
-    IP address, either IPv4 or IPv6. You may add **/\<prefixlength\>**
+    IP address, either IPv4 or IPv6. You may add **/<prefixlength>**
     in both cases and omit **NETMASK** or **PREFIXLEN.** If you need
     more then one IP address use this variable multiple times with
     different suffixes added. See section **Multiple addresses** below.
@@ -209,7 +209,7 @@ with enabled STP and without any ports. In other cases, it behaves as
     available options. If the option string starts with a '-' (e.g. '-K
     iface rx on'), then the second word in the string will be replaced
     with the current interface name. Otherwise (e.g. 'autoneg off speed
-    10') ifup prepends '-s \<interface\>'. The optional variable suffix
+    10') ifup prepends '-s <interface>'. The optional variable suffix
     can be used to apply every setting separately, e.g.:
 
 ETHTOOL\_OPTIONS='autoneg off speed 10' ETHTOOL\_OPTIONS\_gro='-K iface
@@ -270,7 +270,7 @@ check requires a connected/usable link and skipped when it is not (see
 
 Wicked supports multiple schemes for the scripts.
 
-\- *systemd:\<service.name\>"* scheme:
+\- *systemd:<service.name>"* scheme:
 
 Permits a service name or template which will be completed with
 interface name as its argument, e.g.:
@@ -286,7 +286,7 @@ The service should make use of an device service unit binding
 *BindsTo=sys-subsystem-net-devices-%i.device* so it gets stopped, when
 the device suddenly disappears. See also man **systemd.unit(5)**.
 
-\- *wicked:\<script\>* scheme:
+\- *wicked:<script>* scheme:
 
 Permits to specify a script or script directory either as an absolute
 path or relative to the @wicked\_configdir@/scripts directory, e.g.:
@@ -300,7 +300,7 @@ The script is executed as "*$script $action $interface*    with the
 pre-up, post-up, pre-down, post-down actions corresponding with the
 variable name.
 
-\- *compat:suse:\<script\>* scheme:
+\- *compat:suse:<script>* scheme:
 
 Permits to specify a script or script directory either as an absolute
 path or relative to the /etc/sysconfig/network/scripts directory, e.g.:
@@ -376,7 +376,7 @@ Copyright (C) 2004-2015 SUSE LINUX GmbH, Nuernberg, Germany.
 
 # BUGS
 
-Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
+Please report bugs as described at <@PACKAGE\_BUGREPORT@>
 
 # AUTHOR
 

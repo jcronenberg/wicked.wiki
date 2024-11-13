@@ -4,17 +4,17 @@ ifroute - configure the interface static routing tables
 
 # SYNOPSIS
 
-**/etc/sysconfig/network/ifroute-\<*interface*\>**  
+**/etc/sysconfig/network/ifroute-<*interface*>**  
 **/etc/sysconfig/network/routes**
 
 # DESCRIPTION
 
-The **/etc/sysconfig/network/ifroute-\<*interface*\>** and the
+The **/etc/sysconfig/network/ifroute-<*interface*>** and the
 **/etc/sysconfig/network/routes** file are parsed together with the
-**/etc/sysconfig/network/ifcfg-\<*interface*\>** file to set up static
+**/etc/sysconfig/network/ifcfg-<*interface*>** file to set up static
 routes for a particular interface.
 
-The **/etc/sysconfig/network/ifroute-\<*interface*\>** file contains
+The **/etc/sysconfig/network/ifroute-<*interface*>** file contains
 routes for the particular interface while the
 **/etc/sysconfig/network/routes** can contain routes for all interfaces.
 
@@ -63,12 +63,12 @@ the file you are using.
 In **/etc/sysconfig/network/routes** the field is interpreted as no
 interface information available and the gateway is examined if it
 belongs to the same network as a IPADDR in all (currently parsed)
-ifcfg-\<*interface*\files. The first IP address match is used, so if
+ifcfg-<*interface*\files. The first IP address match is used, so if
 you have multiple interfaces, such a route may match multiple IP
 addresses and cause unintended behavior.
 
 In the latter case you may want to use the
-**/etc/sysconfig/network/ifroute-\<*interface*\>** instead. Here an
+**/etc/sysconfig/network/ifroute-<*interface*>** instead. Here an
 empty interface field is replaced with the interface name that is
 currently being activated, that is the interface in the file name.
 
@@ -169,7 +169,7 @@ and should be omitted.
 
 # FILES
 
-**/etc/sysconfig/network/ifroute-\<*interface*\>**  
+**/etc/sysconfig/network/ifroute-<*interface*>**  
 **/etc/sysconfig/network/routes**
 
 # AUTHOR
@@ -187,7 +187,7 @@ and others were also used.
 
 # BUGS
 
-Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
+Please report bugs as described at <@PACKAGE\_BUGREPORT@>
 
 # SEE ALSO
 

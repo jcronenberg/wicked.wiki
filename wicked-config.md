@@ -49,14 +49,14 @@ supplicants. Custom settings for these supplicants should be placed in
 # GENERAL OPTIONS
 
 The configuration file is an XML document; its root node must be called
-**\<config\>.**
+**<config>.**
 
   - **include**  
     This element can be used to refer to an additional XML configuration
     file. When parsing a configuration file, **wicked will traverse
     the** XML hierarchy once, in the order in which elements occur in
-    the file. The file referenced by an **\<include\element is loaded
-    and parsed** at the time the **\<include\element is encountered.**
+    the file. The file referenced by an **<include\element is loaded
+    and parsed** at the time the **<include\element is encountered.**
     
     Note that the contents of the file will not be "included    in the way
     you would expect this from e.g. a macro preprocessor. Instead, the
@@ -121,7 +121,7 @@ be ignored.
 ## DBus service parameters
 
 All configuration options related to the DBus service are grouped below
-the **\<dbus\>** element. Currently, the following child elements are
+the **<dbus>** element. Currently, the following child elements are
 recognized:
 
   - **service**  
@@ -147,7 +147,7 @@ Here's what the default configuration looks like:
   - **sources**  
     This specifies a list of sources that the **wicked** client will
     pick up interface configurations from, and their load order. Child
-    elements of **\<sources\>** must be called **ifconfig**, and are
+    elements of **<sources>** must be called **ifconfig**, and are
     expected to specify a **location** attribute.
     
     The location attribute takes the form *type***:***string*, where
@@ -178,7 +178,7 @@ The default configuration is this:
 
 # ADDRESS CONFIGURATION OPTIONS
 
-The **\<addrconf\>** element is evaluated by server applications only,
+The **<addrconf>** element is evaluated by server applications only,
 and controls the behavior of dynamic address configuration protocols
 such as DHCP. This options to blacklist e.g. certain DHCP servers, and
 which information provided by address configuration to apply.
@@ -194,18 +194,18 @@ which information provided by address configuration to apply.
     servers specified by a DHCP server. On the other hand, you may want
     to ignore any NIS information received via DHCP.
     
-    The **\<default-allow-update\>** is applied to static and intrinsic
+    The **<default-allow-update>** is applied to static and intrinsic
     leases, which do not have an own, type and address family specific
-    **\<allow-update\>** element as available under the **\<dhcp6\>**,
-    **\<dhcp4\>**, **\<auto6\>** and **\<auto4\>** sub-elements, which
+    **<allow-update>** element as available under the **<dhcp6>**,
+    **<dhcp4>**, **<auto6>** and **<auto4>** sub-elements, which
     support a sub-set of the possible facilities listed here. The
-    **\<default-allow-update\>** and the type specific
-    **\<allow-update\>** elements enable you to control which system
+    **<default-allow-update>** and the type specific
+    **<allow-update>** elements enable you to control which system
     services **wicked** will (request and) consider to update in the
     system.
     
     It contains a list of either empty XML elements e.g.
-    (\<dns/\>\<ntp/\>) naming system the facilities or alternatively, a
+    (<dns/><ntp/>) naming system the facilities or alternatively, a
     space separated string list (dns ntp) with the facility names. The
     special elements **default**, **none** and **all** enable and
     disable the default, none and all updates, respectively. A **no-**
@@ -236,7 +236,7 @@ which information provided by address configuration to apply.
 
 Note that administrators wishing to support currently unimplemented
 updaters can do so by configuring external updaters using the
-**\<system-updater\>** extensions described below.
+**<system-updater>** extensions described below.
 
   - **dhcp4**  
     This element can be used to control the behavior of the DHCP4
@@ -258,10 +258,10 @@ updaters can do so by configuring external updaters using the
 
 The ARP configuration specify the verify and notify settings used by
 wicked for duplicate address detection. If specified as child of
-**\<config\>\<addrconf\>** the settings apply to STATIC only. To change
-the ARP settings for AUTO4 or DHCP4, add the **\<arp\>** node as child
-of the corresponding **\<config\>\<addrconf\>\<auto4\>** or
-**\<config\>\<addrconf\>\<dhcp4\>** node.
+**<config><addrconf>** the settings apply to STATIC only. To change
+the ARP settings for AUTO4 or DHCP4, add the **<arp>** node as child
+of the corresponding **<config><addrconf><auto4>** or
+**<config><addrconf><dhcp4>** node.
 
     <arp>
     <verify>
@@ -288,8 +288,8 @@ of the corresponding **\<config\>\<addrconf\>\<auto4\>** or
 
   - **interval**  
     This element specify the delay between each ARP package in
-    milliseconds. For **\<verify\>** it can be a range specified via
-    **\<min\>** and **\<max\>**.
+    milliseconds. For **<verify>** it can be a range specified via
+    **<min>** and **<max>**.
 
 # DHCP4 SUPPLICANT OPTIONS
 
@@ -322,12 +322,12 @@ or inside a device name context like:
 | disable | none   | disables creation (custom client-id is send if given) |
 
 When the interface configuration does not provide an explicit client-id
-(DHCLIENT\_CLIENT\_ID in ifcfg files or \<client-id\xml config/policy
+(DHCLIENT\_CLIENT\_ID in ifcfg files or <client-id\xml config/policy
 node), wicked will generate a DHCPv4 client-id as specified in this
 option.
 
 When set to **rfc4361**, wicked will create a DHCPv4 client-id using the
-DHCPv6 IAID and DUID (see \<dhcp6\>\<default-duid\option). This new
+DHCPv6 IAID and DUID (see <dhcp6><default-duid\option). This new
 rfc4361 client-id is required to perform DDNS updates for ipv4 (A) and
 ipv6 (AAAA) address records in the same DNS zone (domain) and mandatory
 to use on infiniband interfaces.
@@ -366,7 +366,7 @@ lease and/or DNS records, because it is used in the DHCID DNS record
     limited to what was specified in the global configuration file. The
     following will set the default lease time to one hour:
     
-    **    \<lease-time\>3600\</lease-time\>**
+        **<lease-time>3600</lease-time>**
 
 
   - **ignore-rfc3927-1-6**  
@@ -380,15 +380,15 @@ lease and/or DNS records, because it is used in the DHCID DNS record
 Enabling this option causes to ignore the RFC3927 Section 1.6 Alternate
 Use Prohibition:
 
-**    \<ignore-rfc3927-1-6\>true\</ignore-rfc3927-1-6\>**
+    **<ignore-rfc3927-1-6>true</ignore-rfc3927-1-6>**
 
   - **ignore-server**  
     Using the **ip attribute of this element, you can specify the** IP
     or HW address (currently ethernet devices only) of a faulty DHCP
     server that should be ignored:
     
-    **    \<ignore-server ip="192.168.8.1" /\>** **" \<ignore-server
-    mac="52:54:00:02:c2:67    /\>**
+        **<ignore-server ip="192.168.8.1    />** **" <ignore-server
+    mac="52:54:00:02:c2:67    />**
 
 
   - **prefer-server**  
@@ -482,7 +482,7 @@ or inside a device name context like:
     DHCPv6 uses a so-called DUID to identify a DHCP client and an IAID,
     that refers to an interface.  
     DHCPv4 now also defaults to construct its client-id using the DHCPv6
-    IAID and DUID as well (see \<dhcp4\>\<create-cid\option).  
+    IAID and DUID as well (see <dhcp4><create-cid\option).  
     By default, **wickedd-dhcp6** will try to generate a DUID based on
     the link layer address (MAC) of the device and time (DUID-LLT).
 
@@ -551,7 +551,7 @@ using one of the following duid type elements:
     fallback to the DMI product id when no machine-id file exists.
 
 Additionally, the **default-duid** element supports a **per-device**
-attribute. When enabled via **\<default-duid per-device="true"/\>**,
+attribute. When enabled via **<default-duid per-device="true"/>**,
 wicked changes to a non-standard behavior and maintains a separate
 duid for each device instead of the same ("default") DUID for all
 interfaces and a **per device/interface IAID**.
@@ -571,7 +571,7 @@ command permits to review and modify the duid as needed.
     limited to what was specified in the global configuration file. The
     following will set the default lease time to one hour:
     
-    **    \<lease-time\>3600\</lease-time\>**
+        **<lease-time>3600</lease-time>**
 
 
   - **release-retransmits**  
@@ -585,8 +585,8 @@ command permits to review and modify the duid as needed.
     adjust the acceptable time range in the **min** and **max**
     attributes, e.g.:
     
-    ** \<info-refresh-time min= 600"
-    max="604800"\>86400\</info-refresh-time\>**
+    ** <info-refresh-time min= 600"
+    max="604800">86400</info-refresh-time>**
 
 
   - **prefer-server**  
@@ -667,7 +667,7 @@ dots).
 The current implementation supports the following simple **type**s
 (scalars):
 
-  - **opaque \[fixed-length="\<length in bytes\>    |
+  - **opaque \[fixed-length="<length in bytes>    |
     embedded-length="1|2|uint8|uint16"\]**  
     Opaque data or not printable string formatted as a hex-string
     (xx:xx:xx) with variable length. The **fixed-length** attribute
@@ -675,7 +675,7 @@ The current implementation supports the following simple **type**s
     **embedded-length** attribute to interpret the initial 1 (uint8) or
     2 (uint16) bytes as data length (RFC7227).
 
-  - **string \[fixed-length="\<length in bytes\>    |
+  - **string \[fixed-length="<length in bytes>    |
     embedded-length="1|2|uint8|uint16"\]**  
     A **printable** variable-length string (without a \\0
     null-termination). The **fixed-length** attribute permits to adjust
@@ -708,8 +708,8 @@ A **struct**s consists of one or more **member**s, which contain a
 in a **struct** is allowed to contain be variable length type. An array
 contains an element **name** and fixed-length **type** or **struct**.
 
-A simple type can be specified in the node name (\<string/\>) or in the
-data of the type node (\<type\>string\</type\>).
+A simple type can be specified in the node name (<string/>) or in the
+data of the type node (<type>string</type>).
 
 Examples:
 
@@ -772,11 +772,11 @@ restarting wickedd ("rcwickedd restart") to apply to the supplicant.
 
   - **teamd**  
     
-    The **\<teamd\>** element permits to enable or disable teamd support
-    (inclusive discovery of team device details) in its **\<enable\>**
+    The **<teamd>** element permits to enable or disable teamd support
+    (inclusive discovery of team device details) in its **<enable>**
     sub-element. Disabled by default, **server.xml** config enables it.
     Further, it permits to specify the control interface to communicate
-    with teamd in the **\<ctl\>** sub-element, using the following
+    with teamd in the **<ctl>** sub-element, using the following
     options:
 
 | Option      | Description                                             |
@@ -788,8 +788,8 @@ restarting wickedd ("rcwickedd restart") to apply to the supplicant.
 
   - **bonding**  
     
-    The **\<bonding\>** element permits to specify whether to use
-    netlink or sysfs to configure the bonding in its **\<ctl\>**
+    The **<bonding>** element permits to specify whether to use
+    netlink or sysfs to configure the bonding in its **<ctl>**
     sub-element:
 
 | Option  | Description                               |
@@ -804,7 +804,7 @@ commands and shell scripts. All of these extensions are declared in
 **server.xml**, and all of them follow the same pattern.
 
   - Script extensions  
-    Scripts are specified via the **\<script\>** element, which needs to
+    Scripts are specified via the **<script>** element, which needs to
     provide a **name** attribute and a **command** attribute. Again, the
     name serves as an identifier, while the command specifies the
     command to be invoked. **wicked** comes with a (simple) parser for
@@ -871,7 +871,7 @@ in turn and parses their output.
 
   - **show-config**  
     The script command is expected to return XML output that contain
-    zero or more **\<interface\>** nodes with the network interface
+    zero or more **<interface>** nodes with the network interface
     configuration.
 
   - **list-ifnames**  
@@ -894,7 +894,7 @@ Copyright (C) 2014-2023 SUSE LLC
 
 # BUGS
 
-Please report bugs as described at \<@PACKAGE\_BUGREPORT@\>
+Please report bugs as described at <@PACKAGE\_BUGREPORT@>
 
 # AUTHORS
 
